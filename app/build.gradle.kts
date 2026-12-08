@@ -9,7 +9,7 @@ plugins {
 val appVersionName = (findProperty("VERSION_NAME") as? String)
     ?.trim()
     ?.takeIf { it.isNotEmpty() }
-    ?: "1.0"
+    ?: "1.1"
 
 val appVersionCode = run {
     val parts = appVersionName.split(".")

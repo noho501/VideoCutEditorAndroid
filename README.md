@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.noho501:VideoCutEditorAndroid:1.0")
+    implementation("com.github.noho501:VideoCutEditorAndroid:1.1")
 }
 ```
 
@@ -98,6 +98,9 @@ exporter.export(
 
 // Cancel an in-progress export if needed
 exporter.cancel()
+
+// Release resources when the exporter is no longer needed
+exporter.release()
 
 // Clean up temporary exported files
 VideoCutFileManager.remove(context, outputFile)
