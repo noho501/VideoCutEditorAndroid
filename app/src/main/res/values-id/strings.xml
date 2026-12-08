@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">Tidak ada</string>
+    <string name="demo_error_unknown">Kesalahan tidak dikenal</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">Aktifkan Intro</string>
+    <string name="demo_enable_outro">Aktifkan Outro</string>
+    <string name="demo_select_video">Pilih Video</string>
+    <string name="demo_open_editor">Buka Editor Potong Video</string>
+    <string name="demo_clear_files">Hapus File Sementara</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">Belum ada video dipilih</string>
+    <string name="demo_files_cleared">File sementara telah dihapus</string>
+    <string name="demo_status_default_video">Bawaan: %1$s</string>
+    <string name="demo_status_selected_video">Dipilih: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">Diekspor: %1$s\nIntro: %2$s\nOutro: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">Tidak dapat membuka video yang dipilih.</string>
+    <string name="demo_error_read_video">Tidak dapat membaca video yang dipilih.</string>
+    <string name="demo_error_copy_video">Gagal menyalin video yang dipilih: %1$s</string>
+    <string name="demo_error_cleanup_failed">Gagal membersihkan file: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">Durasi video contoh tidak valid.</string>
+    <string name="demo_error_read_sample_video">Tidak dapat membaca %1$s: %2$s</string>
+</resources>

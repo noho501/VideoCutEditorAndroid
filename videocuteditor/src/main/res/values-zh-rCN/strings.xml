@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">取消</string>
+    <string name="vce_action_delete">删除</string>
+    <string name="vce_action_ok">确定</string>
+    <string name="vce_action_close">关闭</string>
+    <string name="vce_common_done">完成</string>
+    <string name="vce_common_none">无</string>
+    <string name="vce_common_template_default">模板默认</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">剪辑精彩片段</string>
+    <string name="vce_action_done_format">完成 (%1$d)</string>
+    <string name="vce_action_add_cut">添加片段</string>
+    <string name="vce_action_cancel_export">取消导出</string>
+    <string name="vce_action_cancel_preview">取消预览</string>
+    <string name="vce_preparing_preview">正在准备预览…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">播放或暂停视频</string>
+    <string name="vce_cd_preview_all">预览所有片段</string>
+    <string name="vce_cd_close_preview">关闭预览</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">淡入淡出</string>
+    <string name="vce_effect_zoom">缩放</string>
+    <string name="vce_effect_wipe">擦除</string>
+    <string name="vce_effect_glitch">故障风</string>
+    <string name="vce_transition_slide">滑动</string>
+    <string name="vce_transition_cube">立方体</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">视频过短</string>
+    <string name="vce_alert_video_too_short_message">每个片段时长必须不少于 3 秒。</string>
+    <string name="vce_alert_nothing_to_preview_title">没有可预览的内容</string>
+    <string name="vce_alert_nothing_to_preview_message">请先添加至少一个有效片段。</string>
+    <string name="vce_alert_preview_error_title">预览出错</string>
+    <string name="vce_alert_preview_error_fallback">无法播放此预览。</string>
+    <string name="vce_alert_export_error_title">导出失败</string>
+    <string name="vce_alert_save_error_title">保存失败</string>
+    <string name="vce_alert_saved_title">已保存</string>
+    <string name="vce_alert_saved_message">精彩集锦视频已保存到您的相册。</string>
+    <string name="vce_permission_denied_save">存储权限被拒绝。请授予权限以将视频保存到相册。</string>
+    <string name="vce_error_missing_video_track">源视频不包含视频轨道。</string>
+    <string name="vce_error_no_output_content">导出前请至少添加一个有效片段。</string>
+    <string name="vce_error_insufficient_disk_space">可用存储空间不足，无法合并所选片段。</string>
+    <string name="vce_error_no_valid_video">没有可合并的有效视频片段。</string>
+    <string name="vce_error_invalid_bookend_audio">所选音频文件不包含有效的音轨。</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">片头</string>
+    <string name="vce_bookend_outro">片尾</string>
+    <string name="vce_bookend_add_intro">+ 添加片头</string>
+    <string name="vce_bookend_add_outro">+ 添加片尾</string>
+    <string name="vce_bookend_edit_intro">编辑片头</string>
+    <string name="vce_bookend_edit_outro">编辑片尾</string>
+    <string name="vce_bookend_edit_action">编辑</string>
+    <string name="vce_bookend_remove_intro">移除片头</string>
+    <string name="vce_bookend_remove_outro">移除片尾</string>
+    <string name="vce_bookend_play_pause">播放 / 暂停</string>
+    <string name="vce_bookend_loop">循环</string>
+    <string name="vce_bookend_duration">时长</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">模板</string>
+    <string name="vce_bookend_template_sports_dynamic">动感体育</string>
+    <string name="vce_bookend_template_minimal">极简</string>
+    <string name="vce_bookend_template_broadcast">赛事直播</string>
+    <string name="vce_bookend_template_championship">冠军荣耀</string>
+    <string name="vce_bookend_template_energy">活力</string>
+    <string name="vce_bookend_template_retro">复古</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">标志</string>
+    <string name="vce_bookend_select_replace">选择 / 替换</string>
+    <string name="vce_bookend_remove_logo">移除标志</string>
+    <string name="vce_bookend_logo_settings">标志设置</string>
+    <string name="vce_bookend_logo_size">标志大小</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">布局</string>
+    <string name="vce_bookend_layout_above">标志在文字上方</string>
+    <string name="vce_bookend_layout_below">标志在文字下方</string>
+    <string name="vce_bookend_layout_left">标志在左侧</string>
+    <string name="vce_bookend_layout_right">标志在右侧</string>
+    <string name="vce_bookend_layout_logo_only">仅显示标志</string>
+    <string name="vce_bookend_layout_text_only">仅显示文字</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">入场动画</string>
+    <string name="vce_bookend_exit">出场动画</string>
+    <string name="vce_bookend_animation_duration">动画时长</string>
+    <string name="vce_bookend_effect_slide_up">向上滑入</string>
+    <string name="vce_bookend_effect_slide_down">向下滑入</string>
+    <string name="vce_bookend_effect_slide_left">向左滑入</string>
+    <string name="vce_bookend_effect_slide_right">向右滑入</string>
+    <string name="vce_bookend_effect_reveal">展开显现</string>
+    <string name="vce_bookend_effect_bounce">弹跳</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">背景</string>
+    <string name="vce_bookend_background_settings">背景设置</string>
+    <string name="vce_bookend_bg_solid">纯色</string>
+    <string name="vce_bookend_bg_gradient">渐变色</string>
+    <string name="vce_bookend_bg_image">自定义图片</string>
+    <string name="vce_bookend_first_color">第一种颜色</string>
+    <string name="vce_bookend_second_color">第二种颜色</string>
+    <string name="vce_bookend_gradient_direction">渐变方向</string>
+    <string name="vce_bookend_gradient_vertical">垂直</string>
+    <string name="vce_bookend_gradient_horizontal">水平</string>
+    <string name="vce_bookend_gradient_diagonal">对角</string>
+    <string name="vce_bookend_select_image">选择图片</string>
+    <string name="vce_bookend_remove_image">移除图片</string>
+    <string name="vce_bookend_aspect_fill">填充画面</string>
+    <string name="vce_bookend_image_scale">图片缩放</string>
+    <string name="vce_bookend_horizontal_position">水平位置</string>
+    <string name="vce_bookend_vertical_position">垂直位置</string>
+    <string name="vce_bookend_blur">模糊</string>
+    <string name="vce_bookend_dark_overlay">暗色遮罩</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">主题颜色</string>
+    <string name="vce_bookend_custom_colors">自定义颜色</string>
+    <string name="vce_bookend_primary">主色</string>
+    <string name="vce_bookend_secondary">辅色</string>
+    <string name="vce_bookend_reset_colors">重置颜色</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">标题</string>
+    <string name="vce_bookend_subtitle">副标题</string>
+    <string name="vce_bookend_title_settings">标题样式</string>
+    <string name="vce_bookend_subtitle_settings">副标题样式</string>
+    <string name="vce_bookend_visible">显示</string>
+    <string name="vce_bookend_font_family">字体</string>
+    <string name="vce_bookend_font_system">系统默认</string>
+    <string name="vce_bookend_font_rounded">圆体</string>
+    <string name="vce_bookend_font_serif">衬线体</string>
+    <string name="vce_bookend_font_monospaced">等宽体</string>
+    <string name="vce_bookend_font_size">字号</string>
+    <string name="vce_bookend_font_weight">字重</string>
+    <string name="vce_bookend_text_color">文字颜色</string>
+    <string name="vce_bookend_alignment">对齐方式</string>
+    <string name="vce_bookend_align_left">左对齐</string>
+    <string name="vce_bookend_align_center">居中</string>
+    <string name="vce_bookend_align_right">右对齐</string>
+    <string name="vce_bookend_shadow">阴影</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">音频</string>
+    <string name="vce_bookend_audio_selected">自定义音频</string>
+    <string name="vce_bookend_select_audio">选择音频</string>
+    <string name="vce_bookend_replace_audio">替换音频</string>
+    <string name="vce_bookend_remove_audio">移除音频</string>
+    <string name="vce_bookend_volume">音量</string>
+    <string name="vce_bookend_fade_in">淡入</string>
+    <string name="vce_bookend_fade_out">淡出</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">相册</string>
+    <string name="vce_bookend_files">文件</string>
+    <string name="vce_bookend_unable_to_read_asset">无法读取此文件。</string>
+    <string name="vce_bookend_default_intro_title">精彩集锦</string>
+    <string name="vce_bookend_default_outro_title">感谢观看</string>
+    <string name="vce_bookend_default_subtitle">输入副标题</string>
+</resources>

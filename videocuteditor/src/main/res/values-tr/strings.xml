@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">İptal</string>
+    <string name="vce_action_delete">Sil</string>
+    <string name="vce_action_ok">Tamam</string>
+    <string name="vce_action_close">Kapat</string>
+    <string name="vce_common_done">Bitti</string>
+    <string name="vce_common_none">Yok</string>
+    <string name="vce_common_template_default">Şablon varsayılanı</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">Öne Çıkanları Kes</string>
+    <string name="vce_action_done_format">Bitti (%1$d)</string>
+    <string name="vce_action_add_cut">Klip Ekle</string>
+    <string name="vce_action_cancel_export">Dışa Aktarmayı İptal Et</string>
+    <string name="vce_action_cancel_preview">Önizlemeyi İptal Et</string>
+    <string name="vce_preparing_preview">Önizleme hazırlanıyor…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">Videoyu oynat veya duraklat</string>
+    <string name="vce_cd_preview_all">Tüm klipleri önizle</string>
+    <string name="vce_cd_close_preview">Önizlemeyi kapat</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">Solma</string>
+    <string name="vce_effect_zoom">Yakınlaştır</string>
+    <string name="vce_effect_wipe">Silme</string>
+    <string name="vce_effect_glitch">Glitch</string>
+    <string name="vce_transition_slide">Kaydır</string>
+    <string name="vce_transition_cube">Küp</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">Video Çok Kısa</string>
+    <string name="vce_alert_video_too_short_message">Her klip en az 3 saniye uzunluğunda olmalıdır.</string>
+    <string name="vce_alert_nothing_to_preview_title">Önizlenecek İçerik Yok</string>
+    <string name="vce_alert_nothing_to_preview_message">Önce en az bir geçerli klip ekleyin.</string>
+    <string name="vce_alert_preview_error_title">Önizleme Hatası</string>
+    <string name="vce_alert_preview_error_fallback">Bu önizleme oynatılamıyor.</string>
+    <string name="vce_alert_export_error_title">Dışa Aktarma Hatası</string>
+    <string name="vce_alert_save_error_title">Kaydetme Hatası</string>
+    <string name="vce_alert_saved_title">Kaydedildi</string>
+    <string name="vce_alert_saved_message">Öne çıkanlar videosu Galerinize kaydedildi.</string>
+    <string name="vce_permission_denied_save">Depolama erişimi reddedildi. Videoyu Galeriye kaydetmek için izin verin.</string>
+    <string name="vce_error_missing_video_track">Kaynak video bir video parçası içermiyor.</string>
+    <string name="vce_error_no_output_content">Dışa aktarmadan önce en az bir geçerli klip ekleyin.</string>
+    <string name="vce_error_insufficient_disk_space">Seçilen klipleri birleştirmek için yeterli boş depolama alanı yok.</string>
+    <string name="vce_error_no_valid_video">Birleştirilecek geçerli video klibi yok.</string>
+    <string name="vce_error_invalid_bookend_audio">Seçilen ses dosyası geçerli bir ses parçası içermiyor.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">Giriş</string>
+    <string name="vce_bookend_outro">Kapanış</string>
+    <string name="vce_bookend_add_intro">+ Giriş Ekle</string>
+    <string name="vce_bookend_add_outro">+ Kapanış Ekle</string>
+    <string name="vce_bookend_edit_intro">Girişi Düzenle</string>
+    <string name="vce_bookend_edit_outro">Kapanışı Düzenle</string>
+    <string name="vce_bookend_edit_action">Düzenle</string>
+    <string name="vce_bookend_remove_intro">Girişi Kaldır</string>
+    <string name="vce_bookend_remove_outro">Kapanışı Kaldır</string>
+    <string name="vce_bookend_play_pause">Oynat / Duraklat</string>
+    <string name="vce_bookend_loop">Döngü</string>
+    <string name="vce_bookend_duration">Süre</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">Şablon</string>
+    <string name="vce_bookend_template_sports_dynamic">Spor Dinamik</string>
+    <string name="vce_bookend_template_minimal">Minimal</string>
+    <string name="vce_bookend_template_broadcast">Yayın</string>
+    <string name="vce_bookend_template_championship">Şampiyona</string>
+    <string name="vce_bookend_template_energy">Enerji</string>
+    <string name="vce_bookend_template_retro">Retro</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">Logo</string>
+    <string name="vce_bookend_select_replace">Seç / Değiştir</string>
+    <string name="vce_bookend_remove_logo">Logoyu Kaldır</string>
+    <string name="vce_bookend_logo_settings">Logo Ayarları</string>
+    <string name="vce_bookend_logo_size">Logo Boyutu</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">Düzen</string>
+    <string name="vce_bookend_layout_above">Logo metnin üstünde</string>
+    <string name="vce_bookend_layout_below">Logo metnin altında</string>
+    <string name="vce_bookend_layout_left">Logo solda</string>
+    <string name="vce_bookend_layout_right">Logo sağda</string>
+    <string name="vce_bookend_layout_logo_only">Yalnızca logo</string>
+    <string name="vce_bookend_layout_text_only">Yalnızca metin</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">Giriş Animasyonu</string>
+    <string name="vce_bookend_exit">Çıkış Animasyonu</string>
+    <string name="vce_bookend_animation_duration">Animasyon Süresi</string>
+    <string name="vce_bookend_effect_slide_up">Yukarı Kaydır</string>
+    <string name="vce_bookend_effect_slide_down">Aşağı Kaydır</string>
+    <string name="vce_bookend_effect_slide_left">Sola Kaydır</string>
+    <string name="vce_bookend_effect_slide_right">Sağa Kaydır</string>
+    <string name="vce_bookend_effect_reveal">Ortaya Çık</string>
+    <string name="vce_bookend_effect_bounce">Zıpla</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">Arka Plan</string>
+    <string name="vce_bookend_background_settings">Arka Plan Ayarları</string>
+    <string name="vce_bookend_bg_solid">Düz Renk</string>
+    <string name="vce_bookend_bg_gradient">Gradyan</string>
+    <string name="vce_bookend_bg_image">Özel Görsel</string>
+    <string name="vce_bookend_first_color">Birinci Renk</string>
+    <string name="vce_bookend_second_color">İkinci Renk</string>
+    <string name="vce_bookend_gradient_direction">Gradyan Yönü</string>
+    <string name="vce_bookend_gradient_vertical">Dikey</string>
+    <string name="vce_bookend_gradient_horizontal">Yatay</string>
+    <string name="vce_bookend_gradient_diagonal">Çapraz</string>
+    <string name="vce_bookend_select_image">Görsel Seç</string>
+    <string name="vce_bookend_remove_image">Görseli Kaldır</string>
+    <string name="vce_bookend_aspect_fill">Çerçeveyi Doldur</string>
+    <string name="vce_bookend_image_scale">Görsel Ölçeği</string>
+    <string name="vce_bookend_horizontal_position">Yatay Konum</string>
+    <string name="vce_bookend_vertical_position">Dikey Konum</string>
+    <string name="vce_bookend_blur">Bulanıklık</string>
+    <string name="vce_bookend_dark_overlay">Koyu Katman</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">Tema Renkleri</string>
+    <string name="vce_bookend_custom_colors">Özel Renkler</string>
+    <string name="vce_bookend_primary">Birincil</string>
+    <string name="vce_bookend_secondary">İkincil</string>
+    <string name="vce_bookend_reset_colors">Renkleri Sıfırla</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">Başlık</string>
+    <string name="vce_bookend_subtitle">Alt Başlık</string>
+    <string name="vce_bookend_title_settings">Başlık Stili</string>
+    <string name="vce_bookend_subtitle_settings">Alt Başlık Stili</string>
+    <string name="vce_bookend_visible">Görünür</string>
+    <string name="vce_bookend_font_family">Yazı Tipi</string>
+    <string name="vce_bookend_font_system">Sistem</string>
+    <string name="vce_bookend_font_rounded">Yuvarlak</string>
+    <string name="vce_bookend_font_serif">Tırnaklı (Serif)</string>
+    <string name="vce_bookend_font_monospaced">Eşit Genişlikli</string>
+    <string name="vce_bookend_font_size">Yazı Boyutu</string>
+    <string name="vce_bookend_font_weight">Yazı Kalınlığı</string>
+    <string name="vce_bookend_text_color">Metin Rengi</string>
+    <string name="vce_bookend_alignment">Hizalama</string>
+    <string name="vce_bookend_align_left">Sol</string>
+    <string name="vce_bookend_align_center">Orta</string>
+    <string name="vce_bookend_align_right">Sağ</string>
+    <string name="vce_bookend_shadow">Gölge</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">Ses</string>
+    <string name="vce_bookend_audio_selected">Özel Ses</string>
+    <string name="vce_bookend_select_audio">Ses Seç</string>
+    <string name="vce_bookend_replace_audio">Sesi Değiştir</string>
+    <string name="vce_bookend_remove_audio">Sesi Kaldır</string>
+    <string name="vce_bookend_volume">Ses Düzeyi</string>
+    <string name="vce_bookend_fade_in">Yavaşça Yükselt</string>
+    <string name="vce_bookend_fade_out">Yavaşça Azalt</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">Fotoğraf Kitaplığı</string>
+    <string name="vce_bookend_files">Dosyalar</string>
+    <string name="vce_bookend_unable_to_read_asset">Bu dosya okunamadı.</string>
+    <string name="vce_bookend_default_intro_title">Öne Çıkanlar</string>
+    <string name="vce_bookend_default_outro_title">İzlediğiniz için teşekkürler</string>
+    <string name="vce_bookend_default_subtitle">Alt başlığınız</string>
+</resources>

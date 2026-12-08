@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">Yok</string>
+    <string name="demo_error_unknown">Bilinmeyen hata</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">Girişi Etkinleştir</string>
+    <string name="demo_enable_outro">Kapanışı Etkinleştir</string>
+    <string name="demo_select_video">Video Seç</string>
+    <string name="demo_open_editor">Video Kesme Düzenleyicisini Aç</string>
+    <string name="demo_clear_files">Geçici Dosyaları Temizle</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">Video seçilmedi</string>
+    <string name="demo_files_cleared">Geçici dosyalar temizlendi</string>
+    <string name="demo_status_default_video">Varsayılan: %1$s</string>
+    <string name="demo_status_selected_video">Seçilen: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">Dışa aktarıldı: %1$s\nGiriş: %2$s\nKapanış: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">Seçilen video açılamıyor.</string>
+    <string name="demo_error_read_video">Seçilen video okunamıyor.</string>
+    <string name="demo_error_copy_video">Seçilen video kopyalanamadı: %1$s</string>
+    <string name="demo_error_cleanup_failed">Temizleme başarısız: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">Örnek video süresi geçersiz.</string>
+    <string name="demo_error_read_sample_video">%1$s okunamıyor: %2$s</string>
+</resources>

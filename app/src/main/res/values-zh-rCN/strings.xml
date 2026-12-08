@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">无</string>
+    <string name="demo_error_unknown">未知错误</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">启用片头</string>
+    <string name="demo_enable_outro">启用片尾</string>
+    <string name="demo_select_video">选择视频</string>
+    <string name="demo_open_editor">打开视频剪辑器</string>
+    <string name="demo_clear_files">清理临时文件</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">未选择视频</string>
+    <string name="demo_files_cleared">已清理临时文件</string>
+    <string name="demo_status_default_video">默认：%1$s</string>
+    <string name="demo_status_selected_video">已选择：%1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">已导出：%1$s\n片头：%2$s\n片尾：%3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">无法打开所选视频。</string>
+    <string name="demo_error_read_video">无法读取所选视频。</string>
+    <string name="demo_error_copy_video">复制所选视频失败：%1$s</string>
+    <string name="demo_error_cleanup_failed">清理失败：%1$s</string>
+    <string name="demo_error_invalid_sample_duration">示例视频时长无效。</string>
+    <string name="demo_error_read_sample_video">无法读取 %1$s：%2$s</string>
+</resources>

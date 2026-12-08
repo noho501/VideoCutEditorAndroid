@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">Žádný</string>
+    <string name="demo_error_unknown">Neznámá chyba</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">Povolit úvod</string>
+    <string name="demo_enable_outro">Povolit závěr</string>
+    <string name="demo_select_video">Vybrat video</string>
+    <string name="demo_open_editor">Otevřít editor střihu</string>
+    <string name="demo_clear_files">Vymazat dočasné soubory</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">Není vybráno žádné video</string>
+    <string name="demo_files_cleared">Dočasné soubory vymazány</string>
+    <string name="demo_status_default_video">Výchozí: %1$s</string>
+    <string name="demo_status_selected_video">Vybráno: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">Exportováno: %1$s\nÚvod: %2$s\nZávěr: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">Vybrané video nelze otevřít.</string>
+    <string name="demo_error_read_video">Vybrané video nelze načíst.</string>
+    <string name="demo_error_copy_video">Nepodařilo se zkopírovat vybrané video: %1$s</string>
+    <string name="demo_error_cleanup_failed">Vymazání se nezdařilo: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">Délka ukázkového videa je neplatná.</string>
+    <string name="demo_error_read_sample_video">Nelze načíst %1$s: %2$s</string>
+</resources>

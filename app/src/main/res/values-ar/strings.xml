@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">بدون</string>
+    <string name="demo_error_unknown">خطأ غير معروف</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">تفعيل المقدمة</string>
+    <string name="demo_enable_outro">تفعيل الخاتمة</string>
+    <string name="demo_select_video">اختيار فيديو</string>
+    <string name="demo_open_editor">فتح محرر قص الفيديو</string>
+    <string name="demo_clear_files">مسح الملفات المؤقتة</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">لم يتم اختيار فيديو</string>
+    <string name="demo_files_cleared">تم مسح الملفات المؤقتة</string>
+    <string name="demo_status_default_video">افتراضي: %1$s</string>
+    <string name="demo_status_selected_video">المحدد: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">تم التصدير: %1$s\nالمقدمة: %2$s\nالخاتمة: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">تعذّر فتح الفيديو المحدد.</string>
+    <string name="demo_error_read_video">تعذّرت قراءة الفيديو المحدد.</string>
+    <string name="demo_error_copy_video">فشل نسخ الفيديو المحدد: %1$s</string>
+    <string name="demo_error_cleanup_failed">فشل التنظيف: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">مدة الفيديو التجريبي غير صالحة.</string>
+    <string name="demo_error_read_sample_video">تعذّرت قراءة %1$s: %2$s</string>
+</resources>

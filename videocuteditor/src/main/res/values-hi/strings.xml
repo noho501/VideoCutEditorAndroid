@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">रद्द करें</string>
+    <string name="vce_action_delete">हटाएं</string>
+    <string name="vce_action_ok">ठीक है</string>
+    <string name="vce_action_close">बंद करें</string>
+    <string name="vce_common_done">पूर्ण</string>
+    <string name="vce_common_none">कोई नहीं</string>
+    <string name="vce_common_template_default">टेम्प्लेट डिफ़ॉल्ट</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">हाइलाइट्स काटें</string>
+    <string name="vce_action_done_format">पूर्ण (%1$d)</string>
+    <string name="vce_action_add_cut">क्लिप जोड़ें</string>
+    <string name="vce_action_cancel_export">एक्सपोर्ट रद्द करें</string>
+    <string name="vce_action_cancel_preview">प्रीव्यू रद्द करें</string>
+    <string name="vce_preparing_preview">प्रीव्यू तैयार हो रहा है…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">वीडियो चलाएं या रोकें</string>
+    <string name="vce_cd_preview_all">सभी क्लिप्स का प्रीव्यू देखें</string>
+    <string name="vce_cd_close_preview">प्रीव्यू बंद करें</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">फ़ेड</string>
+    <string name="vce_effect_zoom">ज़ूम</string>
+    <string name="vce_effect_wipe">वाइप</string>
+    <string name="vce_effect_glitch">ग्लिच</string>
+    <string name="vce_transition_slide">स्लाइड</string>
+    <string name="vce_transition_cube">क्यूब</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">वीडियो बहुत छोटा है</string>
+    <string name="vce_alert_video_too_short_message">प्रत्येक क्लिप कम से कम 3 सेकंड लंबी होनी चाहिए।</string>
+    <string name="vce_alert_nothing_to_preview_title">प्रीव्यू के लिए कुछ नहीं है</string>
+    <string name="vce_alert_nothing_to_preview_message">पहले कम से कम एक मान्य क्लिप जोड़ें।</string>
+    <string name="vce_alert_preview_error_title">प्रीव्यू त्रुटि</string>
+    <string name="vce_alert_preview_error_fallback">यह प्रीव्यू चलाया नहीं जा सका।</string>
+    <string name="vce_alert_export_error_title">एक्सपोर्ट त्रुटि</string>
+    <string name="vce_alert_save_error_title">सेव त्रुटि</string>
+    <string name="vce_alert_saved_title">सेव हो गया</string>
+    <string name="vce_alert_saved_message">हाइलाइट वीडियो आपकी गैलरी में सेव हो गया है।</string>
+    <string name="vce_permission_denied_save">स्टोरेज की अनुमति अस्वीकार की गई। वीडियो को गैलरी में सेव करने के लिए अनुमति दें।</string>
+    <string name="vce_error_missing_video_track">स्रोत वीडियो में वीडियो ट्रैक मौजूद नहीं है।</string>
+    <string name="vce_error_no_output_content">एक्सपोर्ट करने से पहले कम से कम एक मान्य क्लिप जोड़ें।</string>
+    <string name="vce_error_insufficient_disk_space">चुनी गई क्लिप्स को जोड़ने के लिए पर्याप्त स्टोरेज स्थान नहीं है।</string>
+    <string name="vce_error_no_valid_video">जोड़ने के लिए कोई मान्य वीडियो क्लिप नहीं है।</string>
+    <string name="vce_error_invalid_bookend_audio">चुनी गई ऑडियो फ़ाइल में मान्य ऑडियो ट्रैक नहीं है।</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">इंट्रो</string>
+    <string name="vce_bookend_outro">आउट्रो</string>
+    <string name="vce_bookend_add_intro">+ इंट्रो जोड़ें</string>
+    <string name="vce_bookend_add_outro">+ आउट्रो जोड़ें</string>
+    <string name="vce_bookend_edit_intro">इंट्रो संपादित करें</string>
+    <string name="vce_bookend_edit_outro">आउट्रो संपादित करें</string>
+    <string name="vce_bookend_edit_action">संपादित करें</string>
+    <string name="vce_bookend_remove_intro">इंट्रो हटाएं</string>
+    <string name="vce_bookend_remove_outro">आउट्रो हटाएं</string>
+    <string name="vce_bookend_play_pause">चलाएं / रोकें</string>
+    <string name="vce_bookend_loop">लूप</string>
+    <string name="vce_bookend_duration">अवधि</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">टेम्प्लेट</string>
+    <string name="vce_bookend_template_sports_dynamic">स्पोर्ट्स डायनेमिक</string>
+    <string name="vce_bookend_template_minimal">मिनिमल</string>
+    <string name="vce_bookend_template_broadcast">ब्रॉडकास्ट</string>
+    <string name="vce_bookend_template_championship">चैंपियनशिप</string>
+    <string name="vce_bookend_template_energy">एनर्जी</string>
+    <string name="vce_bookend_template_retro">रेट्रो</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">लोगो</string>
+    <string name="vce_bookend_select_replace">चुनें / बदलें</string>
+    <string name="vce_bookend_remove_logo">लोगो हटाएं</string>
+    <string name="vce_bookend_logo_settings">लोगो सेटिंग्स</string>
+    <string name="vce_bookend_logo_size">लोगो का आकार</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">लेआउट</string>
+    <string name="vce_bookend_layout_above">टेक्स्ट के ऊपर लोगो</string>
+    <string name="vce_bookend_layout_below">टेक्स्ट के नीचे लोगो</string>
+    <string name="vce_bookend_layout_left">बाईं ओर लोगो</string>
+    <string name="vce_bookend_layout_right">दाईं ओर लोगो</string>
+    <string name="vce_bookend_layout_logo_only">केवल लोगो</string>
+    <string name="vce_bookend_layout_text_only">केवल टेक्स्ट</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">प्रवेश एनीमेशन</string>
+    <string name="vce_bookend_exit">निकास एनीमेशन</string>
+    <string name="vce_bookend_animation_duration">एनीमेशन अवधि</string>
+    <string name="vce_bookend_effect_slide_up">ऊपर स्लाइड</string>
+    <string name="vce_bookend_effect_slide_down">नीचे स्लाइड</string>
+    <string name="vce_bookend_effect_slide_left">बाएं स्लाइड</string>
+    <string name="vce_bookend_effect_slide_right">दाएं स्लाइड</string>
+    <string name="vce_bookend_effect_reveal">रिवील</string>
+    <string name="vce_bookend_effect_bounce">बाउंस</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">बैकग्राउंड</string>
+    <string name="vce_bookend_background_settings">बैकग्राउंड सेटिंग्स</string>
+    <string name="vce_bookend_bg_solid">ठोस रंग</string>
+    <string name="vce_bookend_bg_gradient">ग्रेडिएंट रंग</string>
+    <string name="vce_bookend_bg_image">कस्टम इमेज</string>
+    <string name="vce_bookend_first_color">पहला रंग</string>
+    <string name="vce_bookend_second_color">दूसरा रंग</string>
+    <string name="vce_bookend_gradient_direction">ग्रेडिएंट दिशा</string>
+    <string name="vce_bookend_gradient_vertical">लंबवत</string>
+    <string name="vce_bookend_gradient_horizontal">क्षैतिज</string>
+    <string name="vce_bookend_gradient_diagonal">तिरछा</string>
+    <string name="vce_bookend_select_image">इमेज चुनें</string>
+    <string name="vce_bookend_remove_image">इमेज हटाएं</string>
+    <string name="vce_bookend_aspect_fill">फ़्रेम भरें</string>
+    <string name="vce_bookend_image_scale">इमेज स्केल</string>
+    <string name="vce_bookend_horizontal_position">क्षैतिज स्थिति</string>
+    <string name="vce_bookend_vertical_position">लंबवत स्थिति</string>
+    <string name="vce_bookend_blur">ब्लर</string>
+    <string name="vce_bookend_dark_overlay">डार्क ओवरले</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">थीम रंग</string>
+    <string name="vce_bookend_custom_colors">कस्टम रंग</string>
+    <string name="vce_bookend_primary">प्राथमिक</string>
+    <string name="vce_bookend_secondary">द्वितीयक</string>
+    <string name="vce_bookend_reset_colors">रंग रीसेट करें</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">शीर्षक</string>
+    <string name="vce_bookend_subtitle">उपशीर्षक</string>
+    <string name="vce_bookend_title_settings">शीर्षक शैली</string>
+    <string name="vce_bookend_subtitle_settings">उपशीर्षक शैली</string>
+    <string name="vce_bookend_visible">दिखाएं</string>
+    <string name="vce_bookend_font_family">फ़ॉन्ट</string>
+    <string name="vce_bookend_font_system">सिस्टम</string>
+    <string name="vce_bookend_font_rounded">राउंडेड</string>
+    <string name="vce_bookend_font_serif">सेरिफ़</string>
+    <string name="vce_bookend_font_monospaced">मोनोस्पेस्ड</string>
+    <string name="vce_bookend_font_size">फ़ॉन्ट आकार</string>
+    <string name="vce_bookend_font_weight">फ़ॉन्ट मोटाई</string>
+    <string name="vce_bookend_text_color">टेक्स्ट रंग</string>
+    <string name="vce_bookend_alignment">संरेखण</string>
+    <string name="vce_bookend_align_left">बाएं</string>
+    <string name="vce_bookend_align_center">केंद्र</string>
+    <string name="vce_bookend_align_right">दाएं</string>
+    <string name="vce_bookend_shadow">छाया</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">ऑडियो</string>
+    <string name="vce_bookend_audio_selected">कस्टम ऑडियो</string>
+    <string name="vce_bookend_select_audio">ऑडियो चुनें</string>
+    <string name="vce_bookend_replace_audio">ऑडियो बदलें</string>
+    <string name="vce_bookend_remove_audio">ऑडियो हटाएं</string>
+    <string name="vce_bookend_volume">वॉल्यूम</string>
+    <string name="vce_bookend_fade_in">फ़ेड इन</string>
+    <string name="vce_bookend_fade_out">फ़ेड आउट</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">फ़ोटो लाइब्रेरी</string>
+    <string name="vce_bookend_files">फ़ाइलें</string>
+    <string name="vce_bookend_unable_to_read_asset">यह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="vce_bookend_default_intro_title">हाइलाइट्स</string>
+    <string name="vce_bookend_default_outro_title">देखने के लिए धन्यवाद</string>
+    <string name="vce_bookend_default_subtitle">आपका उपशीर्षक</string>
+</resources>

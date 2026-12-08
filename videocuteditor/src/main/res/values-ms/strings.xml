@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">Batal</string>
+    <string name="vce_action_delete">Padam</string>
+    <string name="vce_action_ok">OK</string>
+    <string name="vce_action_close">Tutup</string>
+    <string name="vce_common_done">Selesai</string>
+    <string name="vce_common_none">Tiada</string>
+    <string name="vce_common_template_default">Lalai templat</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">Potong Sorotan</string>
+    <string name="vce_action_done_format">Selesai (%1$d)</string>
+    <string name="vce_action_add_cut">Tambah Klip</string>
+    <string name="vce_action_cancel_export">Batal Eksport</string>
+    <string name="vce_action_cancel_preview">Batal Pratonton</string>
+    <string name="vce_preparing_preview">Menyediakan pratonton…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">Main atau jeda video</string>
+    <string name="vce_cd_preview_all">Pratonton semua klip</string>
+    <string name="vce_cd_close_preview">Tutup pratonton</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">Pudar</string>
+    <string name="vce_effect_zoom">Zum</string>
+    <string name="vce_effect_wipe">Sapu</string>
+    <string name="vce_effect_glitch">Glitch</string>
+    <string name="vce_transition_slide">Luncur</string>
+    <string name="vce_transition_cube">Kiub</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">Video Terlalu Pendek</string>
+    <string name="vce_alert_video_too_short_message">Setiap klip mesti sekurang-kurangnya 3 saat.</string>
+    <string name="vce_alert_nothing_to_preview_title">Tiada Kandungan untuk Dipratonton</string>
+    <string name="vce_alert_nothing_to_preview_message">Sila tambah sekurang-kurangnya satu klip yang sah dahulu.</string>
+    <string name="vce_alert_preview_error_title">Ralat Pratonton</string>
+    <string name="vce_alert_preview_error_fallback">Tidak dapat memainkan pratonton ini.</string>
+    <string name="vce_alert_export_error_title">Ralat Eksport</string>
+    <string name="vce_alert_save_error_title">Ralat Simpan</string>
+    <string name="vce_alert_saved_title">Disimpan</string>
+    <string name="vce_alert_saved_message">Video sorotan telah disimpan ke Galeri anda.</string>
+    <string name="vce_permission_denied_save">Akses storan ditolak. Benarkan kebenaran untuk menyimpan video ke Galeri.</string>
+    <string name="vce_error_missing_video_track">Video sumber tidak mengandungi trek video.</string>
+    <string name="vce_error_no_output_content">Sila tambah sekurang-kurangnya satu klip yang sah sebelum mengeksport.</string>
+    <string name="vce_error_insufficient_disk_space">Ruang storan tidak mencukupi untuk menggabungkan klip yang dipilih.</string>
+    <string name="vce_error_no_valid_video">Tiada klip video yang sah untuk digabungkan.</string>
+    <string name="vce_error_invalid_bookend_audio">Fail audio yang dipilih tidak mengandungi trek audio yang sah.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">Intro</string>
+    <string name="vce_bookend_outro">Outro</string>
+    <string name="vce_bookend_add_intro">+ Tambah Intro</string>
+    <string name="vce_bookend_add_outro">+ Tambah Outro</string>
+    <string name="vce_bookend_edit_intro">Sunting Intro</string>
+    <string name="vce_bookend_edit_outro">Sunting Outro</string>
+    <string name="vce_bookend_edit_action">Sunting</string>
+    <string name="vce_bookend_remove_intro">Buang Intro</string>
+    <string name="vce_bookend_remove_outro">Buang Outro</string>
+    <string name="vce_bookend_play_pause">Main / Jeda</string>
+    <string name="vce_bookend_loop">Ulang</string>
+    <string name="vce_bookend_duration">Tempoh</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">Templat</string>
+    <string name="vce_bookend_template_sports_dynamic">Sukan Dinamik</string>
+    <string name="vce_bookend_template_minimal">Minimal</string>
+    <string name="vce_bookend_template_broadcast">Siaran</string>
+    <string name="vce_bookend_template_championship">Kejohanan</string>
+    <string name="vce_bookend_template_energy">Tenaga</string>
+    <string name="vce_bookend_template_retro">Retro</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">Logo</string>
+    <string name="vce_bookend_select_replace">Pilih / Ganti</string>
+    <string name="vce_bookend_remove_logo">Buang Logo</string>
+    <string name="vce_bookend_logo_settings">Tetapan Logo</string>
+    <string name="vce_bookend_logo_size">Saiz Logo</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">Susun Atur</string>
+    <string name="vce_bookend_layout_above">Logo di atas teks</string>
+    <string name="vce_bookend_layout_below">Logo di bawah teks</string>
+    <string name="vce_bookend_layout_left">Logo di kiri</string>
+    <string name="vce_bookend_layout_right">Logo di kanan</string>
+    <string name="vce_bookend_layout_logo_only">Logo sahaja</string>
+    <string name="vce_bookend_layout_text_only">Teks sahaja</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">Animasi Masuk</string>
+    <string name="vce_bookend_exit">Animasi Keluar</string>
+    <string name="vce_bookend_animation_duration">Tempoh Animasi</string>
+    <string name="vce_bookend_effect_slide_up">Luncur ke Atas</string>
+    <string name="vce_bookend_effect_slide_down">Luncur ke Bawah</string>
+    <string name="vce_bookend_effect_slide_left">Luncur ke Kiri</string>
+    <string name="vce_bookend_effect_slide_right">Luncur ke Kanan</string>
+    <string name="vce_bookend_effect_reveal">Dedah</string>
+    <string name="vce_bookend_effect_bounce">Lantun</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">Latar Belakang</string>
+    <string name="vce_bookend_background_settings">Tetapan Latar Belakang</string>
+    <string name="vce_bookend_bg_solid">Warna Padu</string>
+    <string name="vce_bookend_bg_gradient">Gradien</string>
+    <string name="vce_bookend_bg_image">Imej Tersuai</string>
+    <string name="vce_bookend_first_color">Warna Pertama</string>
+    <string name="vce_bookend_second_color">Warna Kedua</string>
+    <string name="vce_bookend_gradient_direction">Arah Gradien</string>
+    <string name="vce_bookend_gradient_vertical">Menegak</string>
+    <string name="vce_bookend_gradient_horizontal">Mendatar</string>
+    <string name="vce_bookend_gradient_diagonal">Pepenjuru</string>
+    <string name="vce_bookend_select_image">Pilih Imej</string>
+    <string name="vce_bookend_remove_image">Buang Imej</string>
+    <string name="vce_bookend_aspect_fill">Penuhi Bingkai</string>
+    <string name="vce_bookend_image_scale">Skala Imej</string>
+    <string name="vce_bookend_horizontal_position">Kedudukan Mendatar</string>
+    <string name="vce_bookend_vertical_position">Kedudukan Menegak</string>
+    <string name="vce_bookend_blur">Kabur</string>
+    <string name="vce_bookend_dark_overlay">Lapisan Gelap</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">Warna Tema</string>
+    <string name="vce_bookend_custom_colors">Warna Tersuai</string>
+    <string name="vce_bookend_primary">Utama</string>
+    <string name="vce_bookend_secondary">Sekunder</string>
+    <string name="vce_bookend_reset_colors">Set Semula Warna</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">Tajuk</string>
+    <string name="vce_bookend_subtitle">Subtajuk</string>
+    <string name="vce_bookend_title_settings">Gaya Tajuk</string>
+    <string name="vce_bookend_subtitle_settings">Gaya Subtajuk</string>
+    <string name="vce_bookend_visible">Kelihatan</string>
+    <string name="vce_bookend_font_family">Fon</string>
+    <string name="vce_bookend_font_system">Sistem</string>
+    <string name="vce_bookend_font_rounded">Bulat</string>
+    <string name="vce_bookend_font_serif">Serif</string>
+    <string name="vce_bookend_font_monospaced">Monospace</string>
+    <string name="vce_bookend_font_size">Saiz Fon</string>
+    <string name="vce_bookend_font_weight">Ketebalan Fon</string>
+    <string name="vce_bookend_text_color">Warna Teks</string>
+    <string name="vce_bookend_alignment">Jajaran</string>
+    <string name="vce_bookend_align_left">Kiri</string>
+    <string name="vce_bookend_align_center">Tengah</string>
+    <string name="vce_bookend_align_right">Kanan</string>
+    <string name="vce_bookend_shadow">Bayang</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">Audio</string>
+    <string name="vce_bookend_audio_selected">Audio Tersuai</string>
+    <string name="vce_bookend_select_audio">Pilih Audio</string>
+    <string name="vce_bookend_replace_audio">Ganti Audio</string>
+    <string name="vce_bookend_remove_audio">Buang Audio</string>
+    <string name="vce_bookend_volume">Kelantangan</string>
+    <string name="vce_bookend_fade_in">Pudar Masuk</string>
+    <string name="vce_bookend_fade_out">Pudar Keluar</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">Pustaka Foto</string>
+    <string name="vce_bookend_files">Fail</string>
+    <string name="vce_bookend_unable_to_read_asset">Tidak dapat membaca fail ini.</string>
+    <string name="vce_bookend_default_intro_title">Sorotan</string>
+    <string name="vce_bookend_default_outro_title">Terima kasih kerana menonton</string>
+    <string name="vce_bookend_default_subtitle">Subtajuk anda</string>
+</resources>

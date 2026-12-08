@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">Zrušit</string>
+    <string name="vce_action_delete">Smazat</string>
+    <string name="vce_action_ok">OK</string>
+    <string name="vce_action_close">Zavřít</string>
+    <string name="vce_common_done">Hotovo</string>
+    <string name="vce_common_none">Žádný</string>
+    <string name="vce_common_template_default">Výchozí šablony</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">Střih nejlepších momentů</string>
+    <string name="vce_action_done_format">Hotovo (%1$d)</string>
+    <string name="vce_action_add_cut">Přidat výřez</string>
+    <string name="vce_action_cancel_export">Zrušit export</string>
+    <string name="vce_action_cancel_preview">Zrušit náhled</string>
+    <string name="vce_preparing_preview">Příprava náhledu…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">Přehrát nebo pozastavit video</string>
+    <string name="vce_cd_preview_all">Náhled všech výřezů</string>
+    <string name="vce_cd_close_preview">Zavřít náhled</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">Prolnutí</string>
+    <string name="vce_effect_zoom">Přiblížení</string>
+    <string name="vce_effect_wipe">Stěr</string>
+    <string name="vce_effect_glitch">Glitch</string>
+    <string name="vce_transition_slide">Posun</string>
+    <string name="vce_transition_cube">Kostka</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">Video je příliš krátké</string>
+    <string name="vce_alert_video_too_short_message">Každý výřez musí mít délku alespoň 3 sekundy.</string>
+    <string name="vce_alert_nothing_to_preview_title">Není co zobrazit</string>
+    <string name="vce_alert_nothing_to_preview_message">Nejprve přidejte alespoň jeden platný výřez.</string>
+    <string name="vce_alert_preview_error_title">Chyba náhledu</string>
+    <string name="vce_alert_preview_error_fallback">Tento náhled nelze přehrát.</string>
+    <string name="vce_alert_export_error_title">Chyba exportu</string>
+    <string name="vce_alert_save_error_title">Chyba ukládání</string>
+    <string name="vce_alert_saved_title">Uloženo</string>
+    <string name="vce_alert_saved_message">Sestřih byl uložen do vaší galerie.</string>
+    <string name="vce_permission_denied_save">Přístup k úložišti byl odepřen. Udělte oprávnění pro uložení videa do galerie.</string>
+    <string name="vce_error_missing_video_track">Zdrojové video neobsahuje obrazovou stopu.</string>
+    <string name="vce_error_no_output_content">Před exportem přidejte alespoň jeden platný výřez.</string>
+    <string name="vce_error_insufficient_disk_space">Nedostatek volného místa pro spojení vybraných klipů.</string>
+    <string name="vce_error_no_valid_video">Nejsou k dispozici žádné platné videoklipy ke spojení.</string>
+    <string name="vce_error_invalid_bookend_audio">Vybraný zvukový soubor neobsahuje platnou zvukovou stopu.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">Úvod</string>
+    <string name="vce_bookend_outro">Závěr</string>
+    <string name="vce_bookend_add_intro">+ Přidat úvod</string>
+    <string name="vce_bookend_add_outro">+ Přidat závěr</string>
+    <string name="vce_bookend_edit_intro">Upravit úvod</string>
+    <string name="vce_bookend_edit_outro">Upravit závěr</string>
+    <string name="vce_bookend_edit_action">Upravit</string>
+    <string name="vce_bookend_remove_intro">Odebrat úvod</string>
+    <string name="vce_bookend_remove_outro">Odebrat závěr</string>
+    <string name="vce_bookend_play_pause">Přehrát / Pozastavit</string>
+    <string name="vce_bookend_loop">Opakovat</string>
+    <string name="vce_bookend_duration">Délka</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">Šablona</string>
+    <string name="vce_bookend_template_sports_dynamic">Sportovní dynamika</string>
+    <string name="vce_bookend_template_minimal">Minimalistická</string>
+    <string name="vce_bookend_template_broadcast">Televizní vysílání</string>
+    <string name="vce_bookend_template_championship">Šampionát</string>
+    <string name="vce_bookend_template_energy">Energie</string>
+    <string name="vce_bookend_template_retro">Retro</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">Logo</string>
+    <string name="vce_bookend_select_replace">Vybrat / Nahradit</string>
+    <string name="vce_bookend_remove_logo">Odebrat logo</string>
+    <string name="vce_bookend_logo_settings">Nastavení loga</string>
+    <string name="vce_bookend_logo_size">Velikost loga</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">Rozvržení</string>
+    <string name="vce_bookend_layout_above">Logo nad textem</string>
+    <string name="vce_bookend_layout_below">Logo pod textem</string>
+    <string name="vce_bookend_layout_left">Logo vlevo</string>
+    <string name="vce_bookend_layout_right">Logo vpravo</string>
+    <string name="vce_bookend_layout_logo_only">Pouze logo</string>
+    <string name="vce_bookend_layout_text_only">Pouze text</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">Animace vstupu</string>
+    <string name="vce_bookend_exit">Animace výstupu</string>
+    <string name="vce_bookend_animation_duration">Délka animace</string>
+    <string name="vce_bookend_effect_slide_up">Posun nahoru</string>
+    <string name="vce_bookend_effect_slide_down">Posun dolů</string>
+    <string name="vce_bookend_effect_slide_left">Posun doleva</string>
+    <string name="vce_bookend_effect_slide_right">Posun doprava</string>
+    <string name="vce_bookend_effect_reveal">Odhalení</string>
+    <string name="vce_bookend_effect_bounce">Odskok</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">Pozadí</string>
+    <string name="vce_bookend_background_settings">Nastavení pozadí</string>
+    <string name="vce_bookend_bg_solid">Jednolitá barva</string>
+    <string name="vce_bookend_bg_gradient">Barevný přechod</string>
+    <string name="vce_bookend_bg_image">Vlastní obrázek</string>
+    <string name="vce_bookend_first_color">První barva</string>
+    <string name="vce_bookend_second_color">Druhá barva</string>
+    <string name="vce_bookend_gradient_direction">Směr přechodu</string>
+    <string name="vce_bookend_gradient_vertical">Svisle</string>
+    <string name="vce_bookend_gradient_horizontal">Vodorovně</string>
+    <string name="vce_bookend_gradient_diagonal">Úhlopříčně</string>
+    <string name="vce_bookend_select_image">Vybrat obrázek</string>
+    <string name="vce_bookend_remove_image">Odebrat obrázek</string>
+    <string name="vce_bookend_aspect_fill">Vyplnit záběr</string>
+    <string name="vce_bookend_image_scale">Měřítko obrázku</string>
+    <string name="vce_bookend_horizontal_position">Vodorovná pozice</string>
+    <string name="vce_bookend_vertical_position">Svislá pozice</string>
+    <string name="vce_bookend_blur">Rozostření</string>
+    <string name="vce_bookend_dark_overlay">Tmavé překrytí</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">Barvy motivu</string>
+    <string name="vce_bookend_custom_colors">Vlastní barvy</string>
+    <string name="vce_bookend_primary">Primární</string>
+    <string name="vce_bookend_secondary">Sekundární</string>
+    <string name="vce_bookend_reset_colors">Obnovit barvy</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">Nadpis</string>
+    <string name="vce_bookend_subtitle">Podnadpis</string>
+    <string name="vce_bookend_title_settings">Styl nadpisu</string>
+    <string name="vce_bookend_subtitle_settings">Styl podnadpisu</string>
+    <string name="vce_bookend_visible">Viditelný</string>
+    <string name="vce_bookend_font_family">Písmo</string>
+    <string name="vce_bookend_font_system">Systémové</string>
+    <string name="vce_bookend_font_rounded">Zaoblené</string>
+    <string name="vce_bookend_font_serif">Patkové</string>
+    <string name="vce_bookend_font_monospaced">Neproporcionální</string>
+    <string name="vce_bookend_font_size">Velikost písma</string>
+    <string name="vce_bookend_font_weight">Tloušťka písma</string>
+    <string name="vce_bookend_text_color">Barva textu</string>
+    <string name="vce_bookend_alignment">Zarovnání</string>
+    <string name="vce_bookend_align_left">Vlevo</string>
+    <string name="vce_bookend_align_center">Na střed</string>
+    <string name="vce_bookend_align_right">Vpravo</string>
+    <string name="vce_bookend_shadow">Stín</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">Zvuk</string>
+    <string name="vce_bookend_audio_selected">Vlastní zvuk</string>
+    <string name="vce_bookend_select_audio">Vybrat zvuk</string>
+    <string name="vce_bookend_replace_audio">Nahradit zvuk</string>
+    <string name="vce_bookend_remove_audio">Odebrat zvuk</string>
+    <string name="vce_bookend_volume">Hlasitost</string>
+    <string name="vce_bookend_fade_in">Náběh zvuku</string>
+    <string name="vce_bookend_fade_out">Doznění zvuku</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">Knihovna fotek</string>
+    <string name="vce_bookend_files">Soubory</string>
+    <string name="vce_bookend_unable_to_read_asset">Tento soubor nelze načíst.</string>
+    <string name="vce_bookend_default_intro_title">Nejlepší momenty</string>
+    <string name="vce_bookend_default_outro_title">Děkujeme za zhlédnutí</string>
+    <string name="vce_bookend_default_subtitle">Váš podnadpis</string>
+</resources>
