@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="uiState"
+            type="com.github.noho501.videocuteditor.demo.MainUiState" />
+
+        <variable
+            name="handlers"
+            type="com.github.noho501.videocuteditor.demo.MainHandlers" />
+    </data>
+
+    <LinearLayout
+        android:id="@+id/demoRoot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:text="@string/app_name"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/introToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:checked="@{uiState.introEnabled}"
+            android:onCheckedChanged="@{(_, checked) -> handlers.onIntroEnabledChanged(checked)}"
+            android:text="@string/demo_enable_intro" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/outroToggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:checked="@{uiState.outroEnabled}"
+            android:onCheckedChanged="@{(_, checked) -> handlers.onOutroEnabledChanged(checked)}"
+            android:text="@string/demo_enable_outro" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/selectVideoButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:onClick="@{() -> handlers.onSelectVideoClicked()}"
+            android:text="@string/demo_select_video" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/openEditorButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:enabled="@{uiState.canOpenEditor}"
+            android:onClick="@{() -> handlers.onOpenEditorClicked()}"
+            android:text="@string/demo_open_editor" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/clearFilesButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:onClick="@{() -> handlers.onClearFilesClicked()}"
+            android:text="@string/demo_clear_files" />
+
+        <TextView
+            android:id="@+id/statusLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@{uiState.statusText}"
+            android:textSize="15sp"
+            tools:text="Default: test-video.MP4\nCuts: 5" />
+    </LinearLayout>
+</layout>

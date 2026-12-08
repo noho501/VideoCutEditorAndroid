@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VideoCutEditor" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/vce_background</item>
+        <item name="colorPrimary">@color/vce_accent_yellow</item>
+        <item name="colorOnPrimary">@color/vce_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.VideoCutEditor.Fullscreen" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/vce_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

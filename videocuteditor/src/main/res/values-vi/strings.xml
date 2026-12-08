@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">Hủy</string>
+    <string name="vce_action_delete">Xóa</string>
+    <string name="vce_action_ok">OK</string>
+    <string name="vce_action_close">Đóng</string>
+    <string name="vce_common_done">Xong</string>
+    <string name="vce_common_none">Không</string>
+    <string name="vce_common_template_default">Mặc định của mẫu</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">Cắt đoạn nổi bật</string>
+    <string name="vce_action_done_format">Xong (%1$d)</string>
+    <string name="vce_action_add_cut">Thêm đoạn cắt</string>
+    <string name="vce_action_cancel_export">Hủy xuất</string>
+    <string name="vce_action_cancel_preview">Hủy xem trước</string>
+    <string name="vce_preparing_preview">Đang chuẩn bị xem trước…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">Phát hoặc tạm dừng video</string>
+    <string name="vce_cd_preview_all">Xem trước tất cả đoạn cắt</string>
+    <string name="vce_cd_close_preview">Đóng xem trước</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">Mờ dần</string>
+    <string name="vce_effect_zoom">Thu phóng</string>
+    <string name="vce_effect_wipe">Quét</string>
+    <string name="vce_effect_glitch">Nhiễu</string>
+    <string name="vce_transition_slide">Trượt</string>
+    <string name="vce_transition_cube">Khối lập phương</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">Video quá ngắn</string>
+    <string name="vce_alert_video_too_short_message">Mỗi đoạn cắt phải dài ít nhất 3 giây.</string>
+    <string name="vce_alert_nothing_to_preview_title">Không có nội dung để xem trước</string>
+    <string name="vce_alert_nothing_to_preview_message">Hãy thêm ít nhất một đoạn cắt hợp lệ trước.</string>
+    <string name="vce_alert_preview_error_title">Lỗi xem trước</string>
+    <string name="vce_alert_preview_error_fallback">Không thể phát bản xem trước này.</string>
+    <string name="vce_alert_export_error_title">Lỗi xuất</string>
+    <string name="vce_alert_save_error_title">Lỗi lưu</string>
+    <string name="vce_alert_saved_title">Đã lưu</string>
+    <string name="vce_alert_saved_message">Video tổng hợp đã được lưu vào thư viện của bạn.</string>
+    <string name="vce_permission_denied_save">Quyền truy cập bộ nhớ bị từ chối. Hãy cấp quyền để lưu video vào thư viện.</string>
+    <string name="vce_error_missing_video_track">Video nguồn không chứa luồng hình ảnh.</string>
+    <string name="vce_error_no_output_content">Hãy thêm ít nhất một đoạn cắt hợp lệ trước khi xuất.</string>
+    <string name="vce_error_insufficient_disk_space">Không đủ dung lượng lưu trữ trống để ghép các đoạn video đã chọn.</string>
+    <string name="vce_error_no_valid_video">Không có đoạn video hợp lệ nào để ghép.</string>
+    <string name="vce_error_invalid_bookend_audio">Tệp âm thanh đã chọn không chứa luồng âm thanh hợp lệ.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">Mở đầu</string>
+    <string name="vce_bookend_outro">Kết thúc</string>
+    <string name="vce_bookend_add_intro">+ Thêm mở đầu</string>
+    <string name="vce_bookend_add_outro">+ Thêm kết thúc</string>
+    <string name="vce_bookend_edit_intro">Chỉnh sửa Intro</string>
+    <string name="vce_bookend_edit_outro">Chỉnh sửa Outro</string>
+    <string name="vce_bookend_edit_action">Sửa</string>
+    <string name="vce_bookend_remove_intro">Xóa mở đầu</string>
+    <string name="vce_bookend_remove_outro">Xóa kết thúc</string>
+    <string name="vce_bookend_play_pause">Phát / Tạm dừng</string>
+    <string name="vce_bookend_loop">Lặp lại</string>
+    <string name="vce_bookend_duration">Thời lượng</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">Mẫu</string>
+    <string name="vce_bookend_template_sports_dynamic">Thể thao năng động</string>
+    <string name="vce_bookend_template_minimal">Tối giản</string>
+    <string name="vce_bookend_template_broadcast">Truyền hình</string>
+    <string name="vce_bookend_template_championship">Vô địch</string>
+    <string name="vce_bookend_template_energy">Năng lượng</string>
+    <string name="vce_bookend_template_retro">Hoài cổ</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">Logo</string>
+    <string name="vce_bookend_select_replace">Chọn / Thay thế</string>
+    <string name="vce_bookend_remove_logo">Xóa logo</string>
+    <string name="vce_bookend_logo_settings">Cài đặt logo</string>
+    <string name="vce_bookend_logo_size">Kích thước logo</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">Bố cục</string>
+    <string name="vce_bookend_layout_above">Logo phía trên chữ</string>
+    <string name="vce_bookend_layout_below">Logo phía dưới chữ</string>
+    <string name="vce_bookend_layout_left">Logo bên trái</string>
+    <string name="vce_bookend_layout_right">Logo bên phải</string>
+    <string name="vce_bookend_layout_logo_only">Chỉ logo</string>
+    <string name="vce_bookend_layout_text_only">Chỉ văn bản</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">Xuất hiện</string>
+    <string name="vce_bookend_exit">Biến mất</string>
+    <string name="vce_bookend_animation_duration">Thời gian chuyển động</string>
+    <string name="vce_bookend_effect_slide_up">Trượt lên</string>
+    <string name="vce_bookend_effect_slide_down">Trượt xuống</string>
+    <string name="vce_bookend_effect_slide_left">Trượt sang trái</string>
+    <string name="vce_bookend_effect_slide_right">Trượt sang phải</string>
+    <string name="vce_bookend_effect_reveal">Hiện dần</string>
+    <string name="vce_bookend_effect_bounce">Nảy</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">Nền</string>
+    <string name="vce_bookend_background_settings">Cài đặt nền</string>
+    <string name="vce_bookend_bg_solid">Màu đơn</string>
+    <string name="vce_bookend_bg_gradient">Màu chuyển sắc</string>
+    <string name="vce_bookend_bg_image">Ảnh tùy chỉnh</string>
+    <string name="vce_bookend_first_color">Màu thứ nhất</string>
+    <string name="vce_bookend_second_color">Màu thứ hai</string>
+    <string name="vce_bookend_gradient_direction">Hướng chuyển sắc</string>
+    <string name="vce_bookend_gradient_vertical">Dọc</string>
+    <string name="vce_bookend_gradient_horizontal">Ngang</string>
+    <string name="vce_bookend_gradient_diagonal">Chéo</string>
+    <string name="vce_bookend_select_image">Chọn ảnh</string>
+    <string name="vce_bookend_remove_image">Xóa ảnh</string>
+    <string name="vce_bookend_aspect_fill">Lấp đầy khung</string>
+    <string name="vce_bookend_image_scale">Tỷ lệ ảnh</string>
+    <string name="vce_bookend_horizontal_position">Vị trí ngang</string>
+    <string name="vce_bookend_vertical_position">Vị trí dọc</string>
+    <string name="vce_bookend_blur">Độ mờ</string>
+    <string name="vce_bookend_dark_overlay">Lớp phủ tối</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">Màu chủ đề</string>
+    <string name="vce_bookend_custom_colors">Màu tùy chỉnh</string>
+    <string name="vce_bookend_primary">Chính</string>
+    <string name="vce_bookend_secondary">Phụ</string>
+    <string name="vce_bookend_reset_colors">Đặt lại màu</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">Tiêu đề</string>
+    <string name="vce_bookend_subtitle">Phụ đề</string>
+    <string name="vce_bookend_title_settings">Cài đặt tiêu đề</string>
+    <string name="vce_bookend_subtitle_settings">Cài đặt phụ đề</string>
+    <string name="vce_bookend_visible">Hiển thị</string>
+    <string name="vce_bookend_font_family">Họ phông chữ</string>
+    <string name="vce_bookend_font_system">Hệ thống</string>
+    <string name="vce_bookend_font_rounded">Bo tròn</string>
+    <string name="vce_bookend_font_serif">Có chân</string>
+    <string name="vce_bookend_font_monospaced">Đơn cách</string>
+    <string name="vce_bookend_font_size">Cỡ chữ</string>
+    <string name="vce_bookend_font_weight">Độ đậm</string>
+    <string name="vce_bookend_text_color">Màu chữ</string>
+    <string name="vce_bookend_alignment">Căn chỉnh</string>
+    <string name="vce_bookend_align_left">Trái</string>
+    <string name="vce_bookend_align_center">Giữa</string>
+    <string name="vce_bookend_align_right">Phải</string>
+    <string name="vce_bookend_shadow">Đổ bóng</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">Âm thanh</string>
+    <string name="vce_bookend_audio_selected">Âm thanh tùy chỉnh</string>
+    <string name="vce_bookend_select_audio">Chọn âm thanh</string>
+    <string name="vce_bookend_replace_audio">Thay âm thanh</string>
+    <string name="vce_bookend_remove_audio">Xóa âm thanh</string>
+    <string name="vce_bookend_volume">Âm lượng</string>
+    <string name="vce_bookend_fade_in">Tăng dần</string>
+    <string name="vce_bookend_fade_out">Giảm dần</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">Thư viện ảnh</string>
+    <string name="vce_bookend_files">Tệp</string>
+    <string name="vce_bookend_unable_to_read_asset">Không thể đọc tài nguyên này.</string>
+    <string name="vce_bookend_default_intro_title">Khoảnh khắc nổi bật</string>
+    <string name="vce_bookend_default_outro_title">Cảm ơn bạn đã xem</string>
+    <string name="vce_bookend_default_subtitle">Phụ đề của bạn</string>
+</resources>

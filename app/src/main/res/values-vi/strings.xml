@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">Không</string>
+    <string name="demo_error_unknown">Lỗi không xác định</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">Bật mở đầu (Intro)</string>
+    <string name="demo_enable_outro">Bật kết thúc (Outro)</string>
+    <string name="demo_select_video">Chọn video</string>
+    <string name="demo_open_editor">Mở trình cắt video</string>
+    <string name="demo_clear_files">Xóa tệp tạm</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">Chưa chọn video</string>
+    <string name="demo_files_cleared">Đã xóa các tệp tạm</string>
+    <string name="demo_status_default_video">Mặc định: %1$s</string>
+    <string name="demo_status_selected_video">Đã chọn: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">Đã xuất: %1$s\nMở đầu: %2$s\nKết thúc: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">Không thể mở video đã chọn.</string>
+    <string name="demo_error_read_video">Không thể đọc video đã chọn.</string>
+    <string name="demo_error_copy_video">Không thể sao chép video đã chọn: %1$s</string>
+    <string name="demo_error_cleanup_failed">Xóa tệp tạm thất bại: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">Thời lượng video mẫu không hợp lệ.</string>
+    <string name="demo_error_read_sample_video">Không thể đọc %1$s: %2$s</string>
+</resources>

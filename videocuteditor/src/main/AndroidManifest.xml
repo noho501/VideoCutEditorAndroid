@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Required only on API 28 when saving exported videos to the public Gallery. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <application>
+        <activity
+            android:name=".ui.VideoCutEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.VideoCutEditor" />
+        <activity
+            android:name=".ui.CutPreviewActivity"
+            android:exported="false"
+            android:theme="@style/Theme.VideoCutEditor.Fullscreen" />
+        <activity
+            android:name=".ui.bookend.VideoBookendEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.VideoCutEditor"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

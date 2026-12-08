@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <variable
+            name="uiState"
+            type="com.github.noho501.videocuteditor.ui.EditorUiState" />
+
+        <variable
+            name="handlers"
+            type="com.github.noho501.videocuteditor.ui.VideoCutEditorHandlers" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/rootContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/vce_background">
+
+        <!-- Top Navigation Bar -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/topBar"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:paddingHorizontal="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/cancelButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:gravity="center"
+                android:onClick="@{() -> handlers.onCancelClicked()}"
+                android:paddingHorizontal="8dp"
+                android:text="@string/vce_action_cancel"
+                android:textColor="@color/vce_white"
+                android:textSize="14sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/vce_title_cut_highlights"
+                android:textColor="@color/vce_white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/doneButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/vce_bg_done_button"
+                android:enabled="@{uiState.canTapDone}"
+                android:gravity="center"
+                android:onClick="@{() -> handlers.onDoneClicked()}"
+                android:paddingHorizontal="14dp"
+                android:text="@{@string/vce_action_done_format(uiState.cutCount)}"
+                android:textColor="@color/vce_black"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:vceEnabledAlpha="@{uiState.canTapDone}"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="Done (5)" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Video Preview Area -->
+        <FrameLayout
+            android:id="@+id/videoContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/vce_black"
+            app:layout_constraintDimensionRatio="16:9"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_max="230dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topBar">
+
+            <androidx.media3.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:resize_mode="fit"
+                app:surface_type="texture_view"
+                app:use_controller="false" />
+
+            <TextView
+                android:id="@+id/timeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_marginStart="14dp"
+                android:layout_marginBottom="18dp"
+                android:fontFamily="monospace"
+                android:shadowColor="@color/vce_black"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:text="@{uiState.timeLabelText}"
+                android:textColor="@color/vce_white"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="00:12 / 01:30" />
+
+            <ImageButton
+                android:id="@+id/playPauseButton"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="14dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/vce_bg_play_overlay"
+                android:contentDescription="@string/vce_cd_play_pause"
+                android:enabled="@{!uiState.isBusy}"
+                android:onClick="@{() -> handlers.onPlayPauseClicked()}"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                app:vcePlayPauseIcon="@{uiState.isPlaying}" />
+        </FrameLayout>
+
+        <!-- Timeline -->
+        <com.github.noho501.videocuteditor.timeline.VideoTimelineView
+            android:id="@+id/timelineView"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="8dp"
+            app:vceInteractive="@{!uiState.isBusy}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/videoContainer" />
+
+        <!-- Transition Controls -->
+        <LinearLayout
+            android:id="@+id/transitionControls"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:vceInteractive="@{!uiState.isBusy}"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/timelineView">
+
+            <TextView
+                android:id="@+id/transitionButton"
+                android:layout_width="wrap_content"
+                android:layout_height="31dp"
+                android:background="@drawable/vce_bg_transition_button"
+                android:drawablePadding="5dp"
+                android:gravity="center_vertical"
+                android:onClick="@{(v) -> handlers.onTransitionButtonClicked(v)}"
+                android:paddingHorizontal="10dp"
+                android:textColor="@color/vce_white"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/vce_ic_transition"
+                app:vceTextRes="@{uiState.transitionNameRes}"
+                tools:text="None" />
+
+            <ImageView
+                android:id="@+id/transitionTimerIcon"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/vce_ic_timer"
+                app:vceDimmedAlpha="@{uiState.transitionDurationEnabled}" />
+
+            <SeekBar
+                android:id="@+id/transitionDurationSeekBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="4dp"
+                android:layout_weight="1"
+                android:enabled="@{uiState.transitionDurationEnabled &amp;&amp; !uiState.isBusy}"
+                android:max="19"
+                android:progress="@{uiState.transitionSliderProgress}"
+                android:progressTint="@color/vce_accent_yellow"
+                android:thumbTint="@color/vce_accent_yellow" />
+
+            <TextView
+                android:id="@+id/transitionDurationLabel"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="end"
+                android:text="@{uiState.transitionDurationText}"
+                android:textColor="@color/vce_white"
+                android:textSize="11.5sp"
+                android:textStyle="bold"
+                app:vceDimmedAlpha="@{uiState.transitionDurationEnabled}"
+                tools:text="0.5s" />
+        </LinearLayout>
+
+        <!-- Action Buttons Row -->
+        <TextView
+            android:id="@+id/addCutButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/vce_bg_add_cut_button"
+            android:drawablePadding="8dp"
+            android:enabled="@{!uiState.isBusy}"
+            android:gravity="center"
+            android:minWidth="108dp"
+            android:onClick="@{() -> handlers.onAddCutClicked()}"
+            android:paddingHorizontal="14dp"
+            android:text="@string/vce_action_add_cut"
+            android:textColor="@color/vce_white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:drawableStartCompat="@drawable/vce_ic_plus_circle"
+            app:vceEnabledAlpha="@{!uiState.isBusy}"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/transitionControls" />
+
+        <FrameLayout
+            android:id="@+id/previewButtonContainer"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/vce_bg_preview_button"
+            app:layout_constraintBottom_toBottomOf="@id/addCutButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/addCutButton">
+
+            <ImageButton
+                android:id="@+id/previewButton"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/vce_cd_preview_all"
+                android:enabled="@{!uiState.isBusy}"
+                android:onClick="@{() -> handlers.onPreviewClicked()}"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/vce_ic_play_rectangle"
+                app:vceVisible="@{!uiState.isPreparingPreview}" />
+
+            <ProgressBar
+                android:id="@+id/previewSpinner"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/vce_white"
+                app:vceVisible="@{uiState.isPreparingPreview}" />
+        </FrameLayout>
+
+        <!-- Cuts List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/cutsRecyclerView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="6dp"
+            android:clipToPadding="false"
+            android:paddingTop="2dp"
+            android:paddingBottom="10dp"
+            app:vceVisible="@{!uiState.isBusy}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/addCutButton" />
+
+        <!-- Export / Preview Progress Overlay -->
+        <LinearLayout
+            android:id="@+id/progressContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            app:vceVisible="@{uiState.isBusy}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:id="@+id/previewProgressLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:text="@string/vce_preparing_preview"
+                android:textColor="@color/vce_white"
+                android:textSize="13sp"
+                app:vceVisible="@{uiState.isPreparingPreview}" />
+
+            <ProgressBar
+                android:id="@+id/exportProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginBottom="6dp"
+                android:max="1000"
+                android:progress="@{uiState.exportProgressScaled}"
+                android:progressBackgroundTint="@color/vce_progress_track"
+                android:progressTint="@color/vce_accent_yellow"
+                app:vceVisible="@{uiState.isExporting}" />
+
+            <TextView
+                android:id="@+id/cancelExportButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:gravity="center"
+                android:onClick="@{() -> handlers.onCancelProgressClicked()}"
+                android:paddingHorizontal="14dp"
+                android:text="@{uiState.isPreparingPreview ? @string/vce_action_cancel_preview : @string/vce_action_cancel_export}"
+                android:textColor="@color/vce_accent_yellow"
+                android:textSize="13.5sp"
+                android:textStyle="bold"
+                tools:text="Cancel Export" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
