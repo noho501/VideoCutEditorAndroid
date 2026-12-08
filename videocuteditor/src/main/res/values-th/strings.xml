@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">ยกเลิก</string>
+    <string name="vce_action_delete">ลบ</string>
+    <string name="vce_action_ok">ตกลง</string>
+    <string name="vce_action_close">ปิด</string>
+    <string name="vce_common_done">เสร็จสิ้น</string>
+    <string name="vce_common_none">ไม่มี</string>
+    <string name="vce_common_template_default">ค่าเริ่มต้นของเทมเพลต</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">ตัดไฮไลต์</string>
+    <string name="vce_action_done_format">เสร็จสิ้น (%1$d)</string>
+    <string name="vce_action_add_cut">เพิ่มช่วงตัด</string>
+    <string name="vce_action_cancel_export">ยกเลิกการส่งออก</string>
+    <string name="vce_action_cancel_preview">ยกเลิกตัวอย่าง</string>
+    <string name="vce_preparing_preview">กำลังเตรียมตัวอย่าง…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">เล่นหรือหยุดวิดีโอชั่วคราว</string>
+    <string name="vce_cd_preview_all">ดูตัวอย่างช่วงตัดทั้งหมด</string>
+    <string name="vce_cd_close_preview">ปิดตัวอย่าง</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">ค่อยๆ จาง</string>
+    <string name="vce_effect_zoom">ซูม</string>
+    <string name="vce_effect_wipe">ปัดเปลี่ยนฉาก</string>
+    <string name="vce_effect_glitch">กลิตช์</string>
+    <string name="vce_transition_slide">เลื่อน</string>
+    <string name="vce_transition_cube">ลูกบาศก์</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">วิดีโอสั้นเกินไป</string>
+    <string name="vce_alert_video_too_short_message">แต่ละช่วงตัดต้องมีความยาวอย่างน้อย 3 วินาที</string>
+    <string name="vce_alert_nothing_to_preview_title">ไม่มีเนื้อหาสำหรับดูตัวอย่าง</string>
+    <string name="vce_alert_nothing_to_preview_message">กรุณาเพิ่มช่วงตัดที่ถูกต้องอย่างน้อย 1 ช่วงก่อน</string>
+    <string name="vce_alert_preview_error_title">เกิดข้อผิดพลาดในการดูตัวอย่าง</string>
+    <string name="vce_alert_preview_error_fallback">ไม่สามารถเล่นตัวอย่างนี้ได้</string>
+    <string name="vce_alert_export_error_title">ส่งออกไม่สำเร็จ</string>
+    <string name="vce_alert_save_error_title">บันทึกไม่สำเร็จ</string>
+    <string name="vce_alert_saved_title">บันทึกแล้ว</string>
+    <string name="vce_alert_saved_message">บันทึกวิดีโอไฮไลต์ลงในแกลเลอรีของคุณแล้ว</string>
+    <string name="vce_permission_denied_save">ถูกปฏิเสธสิทธิ์การเข้าถึงพื้นที่จัดเก็บ กรุณาอนุญาตเพื่อบันทึกวิดีโอลงในแกลเลอรี</string>
+    <string name="vce_error_missing_video_track">วิดีโอต้นฉบับไม่มีแทร็กวิดีโอ</string>
+    <string name="vce_error_no_output_content">กรุณาเพิ่มช่วงตัดที่ถูกต้องอย่างน้อย 1 ช่วงก่อนส่งออก</string>
+    <string name="vce_error_insufficient_disk_space">พื้นที่จัดเก็บไม่เพียงพอสำหรับรวมคลิปที่เลือก</string>
+    <string name="vce_error_no_valid_video">ไม่มีคลิปวิดีโอที่ถูกต้องสำหรับนำมารวม</string>
+    <string name="vce_error_invalid_bookend_audio">ไฟล์เสียงที่เลือกไม่มีแทร็กเสียงที่ถูกต้อง</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">อินโทร</string>
+    <string name="vce_bookend_outro">เอาท์โทร</string>
+    <string name="vce_bookend_add_intro">+ เพิ่มอินโทร</string>
+    <string name="vce_bookend_add_outro">+ เพิ่มเอาท์โทร</string>
+    <string name="vce_bookend_edit_intro">แก้ไขอินโทร</string>
+    <string name="vce_bookend_edit_outro">แก้ไขเอาท์โทร</string>
+    <string name="vce_bookend_edit_action">แก้ไข</string>
+    <string name="vce_bookend_remove_intro">ลบอินโทร</string>
+    <string name="vce_bookend_remove_outro">ลบเอาท์โทร</string>
+    <string name="vce_bookend_play_pause">เล่น / หยุดชั่วคราว</string>
+    <string name="vce_bookend_loop">เล่นวนซ้ำ</string>
+    <string name="vce_bookend_duration">ความยาว</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">เทมเพลต</string>
+    <string name="vce_bookend_template_sports_dynamic">สปอร์ตไดนามิก</string>
+    <string name="vce_bookend_template_minimal">มินิมอล</string>
+    <string name="vce_bookend_template_broadcast">ถ่ายทอดสด</string>
+    <string name="vce_bookend_template_championship">แชมเปียนชิป</string>
+    <string name="vce_bookend_template_energy">เอเนอร์จี</string>
+    <string name="vce_bookend_template_retro">เรโทร</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">โลโก้</string>
+    <string name="vce_bookend_select_replace">เลือก / เปลี่ยน</string>
+    <string name="vce_bookend_remove_logo">ลบโลโก้</string>
+    <string name="vce_bookend_logo_settings">ตั้งค่าโลโก้</string>
+    <string name="vce_bookend_logo_size">ขนาดโลโก้</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">เลย์เอาต์</string>
+    <string name="vce_bookend_layout_above">โลโก้เหนือข้อความ</string>
+    <string name="vce_bookend_layout_below">โลโก้ใต้ข้อความ</string>
+    <string name="vce_bookend_layout_left">โลโก้ด้านซ้าย</string>
+    <string name="vce_bookend_layout_right">โลโก้ด้านขวา</string>
+    <string name="vce_bookend_layout_logo_only">เฉพาะโลโก้</string>
+    <string name="vce_bookend_layout_text_only">เฉพาะข้อความ</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">แอนิเมชันเข้า</string>
+    <string name="vce_bookend_exit">แอนิเมชันออก</string>
+    <string name="vce_bookend_animation_duration">ระยะเวลาแอนิเมชัน</string>
+    <string name="vce_bookend_effect_slide_up">เลื่อนขึ้น</string>
+    <string name="vce_bookend_effect_slide_down">เลื่อนลง</string>
+    <string name="vce_bookend_effect_slide_left">เลื่อนซ้าย</string>
+    <string name="vce_bookend_effect_slide_right">เลื่อนขวา</string>
+    <string name="vce_bookend_effect_reveal">ค่อยๆ เผย</string>
+    <string name="vce_bookend_effect_bounce">เด้ง</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">พื้นหลัง</string>
+    <string name="vce_bookend_background_settings">ตั้งค่าพื้นหลัง</string>
+    <string name="vce_bookend_bg_solid">สีพื้น</string>
+    <string name="vce_bookend_bg_gradient">ไล่ระดับสี</string>
+    <string name="vce_bookend_bg_image">รูปภาพกำหนดเอง</string>
+    <string name="vce_bookend_first_color">สีที่ 1</string>
+    <string name="vce_bookend_second_color">สีที่ 2</string>
+    <string name="vce_bookend_gradient_direction">ทิศทางไล่ระดับสี</string>
+    <string name="vce_bookend_gradient_vertical">แนวตั้ง</string>
+    <string name="vce_bookend_gradient_horizontal">แนวนอน</string>
+    <string name="vce_bookend_gradient_diagonal">แนวทแยง</string>
+    <string name="vce_bookend_select_image">เลือกรูปภาพ</string>
+    <string name="vce_bookend_remove_image">ลบรูปภาพ</string>
+    <string name="vce_bookend_aspect_fill">เต็มเฟรม</string>
+    <string name="vce_bookend_image_scale">ขนาดภาพ</string>
+    <string name="vce_bookend_horizontal_position">ตำแหน่งแนวนอน</string>
+    <string name="vce_bookend_vertical_position">ตำแหน่งแนวตั้ง</string>
+    <string name="vce_bookend_blur">เบลอ</string>
+    <string name="vce_bookend_dark_overlay">เลเยอร์มืด</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">สีธีม</string>
+    <string name="vce_bookend_custom_colors">สีกำหนดเอง</string>
+    <string name="vce_bookend_primary">สีหลัก</string>
+    <string name="vce_bookend_secondary">สีรอง</string>
+    <string name="vce_bookend_reset_colors">รีเซ็ตสี</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">หัวข้อ</string>
+    <string name="vce_bookend_subtitle">หัวข้อย่อย</string>
+    <string name="vce_bookend_title_settings">สไตล์หัวข้อ</string>
+    <string name="vce_bookend_subtitle_settings">สไตล์หัวข้อย่อย</string>
+    <string name="vce_bookend_visible">แสดง</string>
+    <string name="vce_bookend_font_family">ฟอนต์</string>
+    <string name="vce_bookend_font_system">ระบบ</string>
+    <string name="vce_bookend_font_rounded">มน</string>
+    <string name="vce_bookend_font_serif">มีเชิง</string>
+    <string name="vce_bookend_font_monospaced">ความกว้างคงที่</string>
+    <string name="vce_bookend_font_size">ขนาดตัวอักษร</string>
+    <string name="vce_bookend_font_weight">ความหนาตัวอักษร</string>
+    <string name="vce_bookend_text_color">สีข้อความ</string>
+    <string name="vce_bookend_alignment">การจัดแนว</string>
+    <string name="vce_bookend_align_left">ซ้าย</string>
+    <string name="vce_bookend_align_center">กึ่งกลาง</string>
+    <string name="vce_bookend_align_right">ขวา</string>
+    <string name="vce_bookend_shadow">เงา</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">เสียง</string>
+    <string name="vce_bookend_audio_selected">เสียงกำหนดเอง</string>
+    <string name="vce_bookend_select_audio">เลือกเสียง</string>
+    <string name="vce_bookend_replace_audio">เปลี่ยนเสียง</string>
+    <string name="vce_bookend_remove_audio">ลบเสียง</string>
+    <string name="vce_bookend_volume">ระดับเสียง</string>
+    <string name="vce_bookend_fade_in">ค่อยๆ ดังขึ้น</string>
+    <string name="vce_bookend_fade_out">ค่อยๆ เบาลง</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">คลังรูปภาพ</string>
+    <string name="vce_bookend_files">ไฟล์</string>
+    <string name="vce_bookend_unable_to_read_asset">ไม่สามารถอ่านไฟล์นี้ได้</string>
+    <string name="vce_bookend_default_intro_title">ไฮไลต์</string>
+    <string name="vce_bookend_default_outro_title">ขอบคุณที่รับชม</string>
+    <string name="vce_bookend_default_subtitle">คำบรรยายของคุณ</string>
+</resources>

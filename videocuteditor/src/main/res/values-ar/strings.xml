@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">إلغاء</string>
+    <string name="vce_action_delete">حذف</string>
+    <string name="vce_action_ok">موافق</string>
+    <string name="vce_action_close">إغلاق</string>
+    <string name="vce_common_done">تم</string>
+    <string name="vce_common_none">بدون</string>
+    <string name="vce_common_template_default">افتراضي القالب</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">قص أبرز اللقطات</string>
+    <string name="vce_action_done_format">تم (%1$d)</string>
+    <string name="vce_action_add_cut">إضافة مقطع</string>
+    <string name="vce_action_cancel_export">إلغاء التصدير</string>
+    <string name="vce_action_cancel_preview">إلغاء المعاينة</string>
+    <string name="vce_preparing_preview">جارٍ تحضير المعاينة…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">تشغيل أو إيقاف الفيديو مؤقتًا</string>
+    <string name="vce_cd_preview_all">معاينة جميع المقاطع</string>
+    <string name="vce_cd_close_preview">إغلاق المعاينة</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">تلاشي</string>
+    <string name="vce_effect_zoom">تكبير</string>
+    <string name="vce_effect_wipe">مسح</string>
+    <string name="vce_effect_glitch">تشويش</string>
+    <string name="vce_transition_slide">انزلاق</string>
+    <string name="vce_transition_cube">مكعب</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">الفيديو قصير جدًا</string>
+    <string name="vce_alert_video_too_short_message">يجب أن تكون مدة كل مقطع 3 ثوانٍ على الأقل.</string>
+    <string name="vce_alert_nothing_to_preview_title">لا يوجد محتوى للمعاينة</string>
+    <string name="vce_alert_nothing_to_preview_message">أضف مقطعًا صالحًا واحدًا على الأقل أولًا.</string>
+    <string name="vce_alert_preview_error_title">خطأ في المعاينة</string>
+    <string name="vce_alert_preview_error_fallback">تعذّر تشغيل هذه المعاينة.</string>
+    <string name="vce_alert_export_error_title">خطأ في التصدير</string>
+    <string name="vce_alert_save_error_title">خطأ في الحفظ</string>
+    <string name="vce_alert_saved_title">تم الحفظ</string>
+    <string name="vce_alert_saved_message">تم حفظ فيديو أبرز اللقطات في المعرض.</string>
+    <string name="vce_permission_denied_save">تم رفض إذن التخزين. يرجى منح الإذن لحفظ الفيديو في المعرض.</string>
+    <string name="vce_error_missing_video_track">لا يحتوي الفيديو المصدر على مسار فيديو.</string>
+    <string name="vce_error_no_output_content">أضف مقطعًا صالحًا واحدًا على الأقل قبل التصدير.</string>
+    <string name="vce_error_insufficient_disk_space">لا توجد مساحة تخزين كافية لدمج المقاطع المحددة.</string>
+    <string name="vce_error_no_valid_video">لا توجد مقاطع فيديو صالحة للدمج.</string>
+    <string name="vce_error_invalid_bookend_audio">ملف الصوت المحدد لا يحتوي على مسار صوتي صالح.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">المقدمة</string>
+    <string name="vce_bookend_outro">الخاتمة</string>
+    <string name="vce_bookend_add_intro">+ إضافة مقدمة</string>
+    <string name="vce_bookend_add_outro">+ إضافة خاتمة</string>
+    <string name="vce_bookend_edit_intro">تعديل المقدمة</string>
+    <string name="vce_bookend_edit_outro">تعديل الخاتمة</string>
+    <string name="vce_bookend_edit_action">تعديل</string>
+    <string name="vce_bookend_remove_intro">إزالة المقدمة</string>
+    <string name="vce_bookend_remove_outro">إزالة الخاتمة</string>
+    <string name="vce_bookend_play_pause">تشغيل / إيقاف مؤقت</string>
+    <string name="vce_bookend_loop">تكرار</string>
+    <string name="vce_bookend_duration">المدة</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">القالب</string>
+    <string name="vce_bookend_template_sports_dynamic">رياضي ديناميكي</string>
+    <string name="vce_bookend_template_minimal">بسيط</string>
+    <string name="vce_bookend_template_broadcast">بث تلفزيوني</string>
+    <string name="vce_bookend_template_championship">بطولة</string>
+    <string name="vce_bookend_template_energy">طاقة</string>
+    <string name="vce_bookend_template_retro">كلاسيكي</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">الشعار</string>
+    <string name="vce_bookend_select_replace">اختيار / استبدال</string>
+    <string name="vce_bookend_remove_logo">إزالة الشعار</string>
+    <string name="vce_bookend_logo_settings">إعدادات الشعار</string>
+    <string name="vce_bookend_logo_size">حجم الشعار</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">التخطيط</string>
+    <string name="vce_bookend_layout_above">الشعار فوق النص</string>
+    <string name="vce_bookend_layout_below">الشعار أسفل النص</string>
+    <string name="vce_bookend_layout_left">الشعار على اليسار</string>
+    <string name="vce_bookend_layout_right">الشعار على اليمين</string>
+    <string name="vce_bookend_layout_logo_only">الشعار فقط</string>
+    <string name="vce_bookend_layout_text_only">النص فقط</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">حركة الدخول</string>
+    <string name="vce_bookend_exit">حركة الخروج</string>
+    <string name="vce_bookend_animation_duration">مدة الحركة</string>
+    <string name="vce_bookend_effect_slide_up">انزلاق للأعلى</string>
+    <string name="vce_bookend_effect_slide_down">انزلاق للأسفل</string>
+    <string name="vce_bookend_effect_slide_left">انزلاق لليسار</string>
+    <string name="vce_bookend_effect_slide_right">انزلاق لليمين</string>
+    <string name="vce_bookend_effect_reveal">كشف</string>
+    <string name="vce_bookend_effect_bounce">ارتداد</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">الخلفية</string>
+    <string name="vce_bookend_background_settings">إعدادات الخلفية</string>
+    <string name="vce_bookend_bg_solid">لون ثابت</string>
+    <string name="vce_bookend_bg_gradient">تدرّج لوني</string>
+    <string name="vce_bookend_bg_image">صورة مخصصة</string>
+    <string name="vce_bookend_first_color">اللون الأول</string>
+    <string name="vce_bookend_second_color">اللون الثاني</string>
+    <string name="vce_bookend_gradient_direction">اتجاه التدرّج</string>
+    <string name="vce_bookend_gradient_vertical">عمودي</string>
+    <string name="vce_bookend_gradient_horizontal">أفقي</string>
+    <string name="vce_bookend_gradient_diagonal">قطري</string>
+    <string name="vce_bookend_select_image">اختيار صورة</string>
+    <string name="vce_bookend_remove_image">إزالة الصورة</string>
+    <string name="vce_bookend_aspect_fill">ملء الإطار</string>
+    <string name="vce_bookend_image_scale">مقياس الصورة</string>
+    <string name="vce_bookend_horizontal_position">الموضع الأفقي</string>
+    <string name="vce_bookend_vertical_position">الموضع العمودي</string>
+    <string name="vce_bookend_blur">تمويه</string>
+    <string name="vce_bookend_dark_overlay">طبقة تعتيم</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">ألوان السمة</string>
+    <string name="vce_bookend_custom_colors">ألوان مخصصة</string>
+    <string name="vce_bookend_primary">أساسي</string>
+    <string name="vce_bookend_secondary">ثانوي</string>
+    <string name="vce_bookend_reset_colors">إعادة تعيين الألوان</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">العنوان</string>
+    <string name="vce_bookend_subtitle">العنوان الفرعي</string>
+    <string name="vce_bookend_title_settings">نمط العنوان</string>
+    <string name="vce_bookend_subtitle_settings">نمط العنوان الفرعي</string>
+    <string name="vce_bookend_visible">مرئي</string>
+    <string name="vce_bookend_font_family">نوع الخط</string>
+    <string name="vce_bookend_font_system">النظام</string>
+    <string name="vce_bookend_font_rounded">مستدير</string>
+    <string name="vce_bookend_font_serif">مذيّل</string>
+    <string name="vce_bookend_font_monospaced">أحادي العرض</string>
+    <string name="vce_bookend_font_size">حجم الخط</string>
+    <string name="vce_bookend_font_weight">سُمك الخط</string>
+    <string name="vce_bookend_text_color">لون النص</string>
+    <string name="vce_bookend_alignment">المحاذاة</string>
+    <string name="vce_bookend_align_left">يسار</string>
+    <string name="vce_bookend_align_center">وسط</string>
+    <string name="vce_bookend_align_right">يمين</string>
+    <string name="vce_bookend_shadow">ظل</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">الصوت</string>
+    <string name="vce_bookend_audio_selected">صوت مخصص</string>
+    <string name="vce_bookend_select_audio">اختيار صوت</string>
+    <string name="vce_bookend_replace_audio">استبدال الصوت</string>
+    <string name="vce_bookend_remove_audio">إزالة الصوت</string>
+    <string name="vce_bookend_volume">مستوى الصوت</string>
+    <string name="vce_bookend_fade_in">تدرّج الدخول</string>
+    <string name="vce_bookend_fade_out">تدرّج الخروج</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">مكتبة الصور</string>
+    <string name="vce_bookend_files">الملفات</string>
+    <string name="vce_bookend_unable_to_read_asset">تعذّرت قراءة هذا الملف.</string>
+    <string name="vce_bookend_default_intro_title">أبرز اللقطات</string>
+    <string name="vce_bookend_default_outro_title">شكرًا على المشاهدة</string>
+    <string name="vce_bookend_default_subtitle">العنوان الفرعي</string>
+</resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">Скасувати</string>
+    <string name="vce_action_delete">Видалити</string>
+    <string name="vce_action_ok">ОК</string>
+    <string name="vce_action_close">Закрити</string>
+    <string name="vce_common_done">Готово</string>
+    <string name="vce_common_none">Немає</string>
+    <string name="vce_common_template_default">За замовчуванням шаблону</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">Нарізка найкращих моментів</string>
+    <string name="vce_action_done_format">Готово (%1$d)</string>
+    <string name="vce_action_add_cut">Додати фрагмент</string>
+    <string name="vce_action_cancel_export">Скасувати експорт</string>
+    <string name="vce_action_cancel_preview">Скасувати перегляд</string>
+    <string name="vce_preparing_preview">Підготовка перегляду…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">Відтворити або призупинити відео</string>
+    <string name="vce_cd_preview_all">Переглянути всі фрагменти</string>
+    <string name="vce_cd_close_preview">Закрити перегляд</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">Згасання</string>
+    <string name="vce_effect_zoom">Зум</string>
+    <string name="vce_effect_wipe">Витіснення</string>
+    <string name="vce_effect_glitch">Глітч</string>
+    <string name="vce_transition_slide">Зсув</string>
+    <string name="vce_transition_cube">Куб</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">Відео занадто коротке</string>
+    <string name="vce_alert_video_too_short_message">Тривалість фрагмента має бути щонайменше 3 секунди.</string>
+    <string name="vce_alert_nothing_to_preview_title">Немає що переглядати</string>
+    <string name="vce_alert_nothing_to_preview_message">Спочатку додайте принаймні один коректний фрагмент.</string>
+    <string name="vce_alert_preview_error_title">Помилка перегляду</string>
+    <string name="vce_alert_preview_error_fallback">Не вдалося відтворити попередній перегляд.</string>
+    <string name="vce_alert_export_error_title">Помилка експорту</string>
+    <string name="vce_alert_save_error_title">Помилка збереження</string>
+    <string name="vce_alert_saved_title">Збережено</string>
+    <string name="vce_alert_saved_message">Відео з найкращими моментами збережено в Галерею.</string>
+    <string name="vce_permission_denied_save">Немає доступу до сховища. Надайте дозвіл, щоб зберегти відео в Галерею.</string>
+    <string name="vce_error_missing_video_track">У вихідному відео відсутня відеодоріжка.</string>
+    <string name="vce_error_no_output_content">Перед експортом додайте принаймні один коректний фрагмент.</string>
+    <string name="vce_error_insufficient_disk_space">Недостатньо вільного місця для об\'єднання вибраних кліпів.</string>
+    <string name="vce_error_no_valid_video">Немає коректних відеокліпів для об\'єднання.</string>
+    <string name="vce_error_invalid_bookend_audio">Вибраний аудіофайл не містить коректної аудіодоріжки.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">Заставка</string>
+    <string name="vce_bookend_outro">Кінцівка</string>
+    <string name="vce_bookend_add_intro">+ Додати заставку</string>
+    <string name="vce_bookend_add_outro">+ Додати кінцівку</string>
+    <string name="vce_bookend_edit_intro">Редагувати заставку</string>
+    <string name="vce_bookend_edit_outro">Редагувати кінцівку</string>
+    <string name="vce_bookend_edit_action">Змінити</string>
+    <string name="vce_bookend_remove_intro">Видалити заставку</string>
+    <string name="vce_bookend_remove_outro">Видалити кінцівку</string>
+    <string name="vce_bookend_play_pause">Відтворити / Пауза</string>
+    <string name="vce_bookend_loop">Повтор</string>
+    <string name="vce_bookend_duration">Тривалість</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">Шаблон</string>
+    <string name="vce_bookend_template_sports_dynamic">Динаміка спорту</string>
+    <string name="vce_bookend_template_minimal">Мінімалізм</string>
+    <string name="vce_bookend_template_broadcast">Ефір</string>
+    <string name="vce_bookend_template_championship">Чемпіонат</string>
+    <string name="vce_bookend_template_energy">Енергія</string>
+    <string name="vce_bookend_template_retro">Ретро</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">Логотип</string>
+    <string name="vce_bookend_select_replace">Вибрати / Замінити</string>
+    <string name="vce_bookend_remove_logo">Видалити логотип</string>
+    <string name="vce_bookend_logo_settings">Налаштування логотипа</string>
+    <string name="vce_bookend_logo_size">Розмір логотипа</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">Макет</string>
+    <string name="vce_bookend_layout_above">Логотип над текстом</string>
+    <string name="vce_bookend_layout_below">Логотип під текстом</string>
+    <string name="vce_bookend_layout_left">Логотип ліворуч</string>
+    <string name="vce_bookend_layout_right">Логотип праворуч</string>
+    <string name="vce_bookend_layout_logo_only">Лише логотип</string>
+    <string name="vce_bookend_layout_text_only">Лише текст</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">Поява</string>
+    <string name="vce_bookend_exit">Зникнення</string>
+    <string name="vce_bookend_animation_duration">Тривалість анімації</string>
+    <string name="vce_bookend_effect_slide_up">Виїзд угору</string>
+    <string name="vce_bookend_effect_slide_down">Виїзд униз</string>
+    <string name="vce_bookend_effect_slide_left">Виїзд ліворуч</string>
+    <string name="vce_bookend_effect_slide_right">Виїзд праворуч</string>
+    <string name="vce_bookend_effect_reveal">Розкриття</string>
+    <string name="vce_bookend_effect_bounce">Відскок</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">Фон</string>
+    <string name="vce_bookend_background_settings">Налаштування фону</string>
+    <string name="vce_bookend_bg_solid">Суцільний колір</string>
+    <string name="vce_bookend_bg_gradient">Градієнт</string>
+    <string name="vce_bookend_bg_image">Власне зображення</string>
+    <string name="vce_bookend_first_color">Перший колір</string>
+    <string name="vce_bookend_second_color">Другий колір</string>
+    <string name="vce_bookend_gradient_direction">Напрямок градієнта</string>
+    <string name="vce_bookend_gradient_vertical">Вертикально</string>
+    <string name="vce_bookend_gradient_horizontal">Горизонтально</string>
+    <string name="vce_bookend_gradient_diagonal">По діагоналі</string>
+    <string name="vce_bookend_select_image">Вибрати зображення</string>
+    <string name="vce_bookend_remove_image">Видалити зображення</string>
+    <string name="vce_bookend_aspect_fill">Заповнити кадр</string>
+    <string name="vce_bookend_image_scale">Масштаб зображення</string>
+    <string name="vce_bookend_horizontal_position">Позиція по горизонталі</string>
+    <string name="vce_bookend_vertical_position">Позиція по вертикалі</string>
+    <string name="vce_bookend_blur">Розмиття</string>
+    <string name="vce_bookend_dark_overlay">Затемнення</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">Кольори теми</string>
+    <string name="vce_bookend_custom_colors">Власні кольори</string>
+    <string name="vce_bookend_primary">Основний</string>
+    <string name="vce_bookend_secondary">Додатковий</string>
+    <string name="vce_bookend_reset_colors">Скинути кольори</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">Заголовок</string>
+    <string name="vce_bookend_subtitle">Підзаголовок</string>
+    <string name="vce_bookend_title_settings">Стиль заголовка</string>
+    <string name="vce_bookend_subtitle_settings">Стиль підзаголовка</string>
+    <string name="vce_bookend_visible">Показувати</string>
+    <string name="vce_bookend_font_family">Шрифт</string>
+    <string name="vce_bookend_font_system">Системний</string>
+    <string name="vce_bookend_font_rounded">Округлий</string>
+    <string name="vce_bookend_font_serif">Із засічками</string>
+    <string name="vce_bookend_font_monospaced">Моноширинний</string>
+    <string name="vce_bookend_font_size">Розмір шрифту</string>
+    <string name="vce_bookend_font_weight">Товщина шрифту</string>
+    <string name="vce_bookend_text_color">Колір тексту</string>
+    <string name="vce_bookend_alignment">Вирівнювання</string>
+    <string name="vce_bookend_align_left">Ліворуч</string>
+    <string name="vce_bookend_align_center">По центру</string>
+    <string name="vce_bookend_align_right">Праворуч</string>
+    <string name="vce_bookend_shadow">Тінь</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">Аудіо</string>
+    <string name="vce_bookend_audio_selected">Власне аудіо</string>
+    <string name="vce_bookend_select_audio">Вибрати аудіо</string>
+    <string name="vce_bookend_replace_audio">Замінити аудіо</string>
+    <string name="vce_bookend_remove_audio">Видалити аудіо</string>
+    <string name="vce_bookend_volume">Гучність</string>
+    <string name="vce_bookend_fade_in">Плавне наростання</string>
+    <string name="vce_bookend_fade_out">Плавне згасання</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">Галерея</string>
+    <string name="vce_bookend_files">Файли</string>
+    <string name="vce_bookend_unable_to_read_asset">Не вдалося прочитати цей файл.</string>
+    <string name="vce_bookend_default_intro_title">Найкращі моменти</string>
+    <string name="vce_bookend_default_outro_title">Дякуємо за перегляд</string>
+    <string name="vce_bookend_default_subtitle">Ваш підзаголовок</string>
+</resources>

@@ -364,7 +364,7 @@ internal object TransitionCompositionBuilder {
         }
 
         val videoEffects = mutableListOf<Effect>()
-        if (transition == VideoTransition.WIPE && clip.trackIndex == 1) {
+        if (transition == VideoTransition.WIPE && clip.trackIndex == TransitionFrameCalculator.TOP_TRACK_INDEX) {
             videoEffects += WipeGlEffect(clip = clip, transition = transition)
         }
 

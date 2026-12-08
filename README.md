@@ -14,7 +14,7 @@ Android Kotlin library (`:videocuteditor`) + Demo app (`:app`) with XML + Data B
 - Cuts list supporting tap selection, swipe-left to reveal Delete (tap Delete to confirm; swipe right or tap row to dismiss), and long-press drag reordering.
 - Single-pass MP4 export via Media3 `Transformer` with disk-space check, progress reporting, cancellation, and Gallery saving (`MediaStore`).
 - Adaptive compact portrait & wide landscape (`w700dp-land`) layouts with seamless playback continuity across screen rotation on all editor/preview screens and full Android 15/16 edge-to-edge support (`compileSdk = 36`, `minSdk = 28`).
-- Built-in English (`values/strings.xml`) and Vietnamese (`values-vi/strings.xml`) localization with clean resource grouping.
+- Built-in localization for **21 languages** — English, Vietnamese, and 19 additional languages (`ar`, `cs`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `ms`, `pl`, `pt-rBR`, `ru`, `sk`, `th`, `tr`, `uk`, `zh-rCN`) — with clean resource grouping.
 
 ## Requirements
 
@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.noho501:VideoCutEditorAndroid:1.0")
+    implementation("com.github.noho501:VideoCutEditorAndroid:1.1")
 }
 ```
 
@@ -98,6 +98,9 @@ exporter.export(
 
 // Cancel an in-progress export if needed
 exporter.cancel()
+
+// Release resources when the exporter is no longer needed
+exporter.release()
 
 // Clean up temporary exported files
 VideoCutFileManager.remove(context, outputFile)
@@ -173,4 +176,4 @@ Releases follow a 2-part `MAJOR.MINOR` version format (starting from `1.0`, e.g.
 
 ## Localization
 
-`:videocuteditor` bundles complete **English** (`res/values/strings.xml`) and **Vietnamese** (`res/values-vi/strings.xml`) string resources organized by feature section (`Common`, `Main Editor`, `Transitions & Shared Effects`, `Alerts & Errors`, and `Intro & Outro`). Strings automatically follow the device/app locale (including `AppCompatDelegate.setApplicationLocales(...)`), and host apps can override any `vce_*` string key in their own `strings.xml`.
+`:videocuteditor` bundles complete localization for **21 languages**: **English** (`res/values/strings.xml`), **Vietnamese** (`res/values-vi/strings.xml`), and **19 additional languages** (`ar`, `cs`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `ms`, `pl`, `pt-rBR`, `ru`, `sk`, `th`, `tr`, `uk`, `zh-rCN`), organized by feature section (`Common`, `Main Editor`, `Transitions & Shared Effects`, `Alerts & Errors`, and `Intro & Outro`). Strings automatically follow the device/app locale (including `AppCompatDelegate.setApplicationLocales(...)`), and host apps can override any `vce_*` string key in their own `strings.xml`.

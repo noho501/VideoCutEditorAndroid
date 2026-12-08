@@ -3,18 +3,26 @@ package com.github.noho501.videocuteditor.ui
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import com.github.noho501.videocuteditor.export.VideoCutExporter
 import com.github.noho501.videocuteditor.model.VideoBookendConfiguration
 import com.github.noho501.videocuteditor.model.VideoCut
 import com.github.noho501.videocuteditor.model.VideoTransition
 import com.github.noho501.videocuteditor.model.VideoTransitionSettings
+import com.github.noho501.videocuteditor.storage.GalleryVideoSaver
+import com.github.noho501.videocuteditor.storage.MediaStoreGalleryVideoSaver
 import com.github.noho501.videocuteditor.validation.VideoCutValidator
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.io.File
 import kotlin.math.max
 import kotlin.math.min
 
@@ -29,8 +37,24 @@ internal class VideoCutEditorViewModel : ViewModel() {
         data object VideoTooShort : AddCutResult
     }
 
+    sealed interface ExportOutcome {
+        data class Succeeded(val file: File) : ExportOutcome
+        data class Failed(val error: Throwable) : ExportOutcome
+    }
+
+    sealed interface GallerySaveOutcome {
+        data class Saved(val file: File) : GallerySaveOutcome
+        data class Failed(val error: Throwable) : GallerySaveOutcome
+    }
+
     private val _uiState = MutableStateFlow(EditorUiState())
     val uiState: StateFlow<EditorUiState> = _uiState.asStateFlow()
+
+    private val _exportOutcome = MutableStateFlow<ExportOutcome?>(null)
+    val exportOutcome: StateFlow<ExportOutcome?> = _exportOutcome.asStateFlow()
+
+    private val _gallerySaveOutcome = MutableStateFlow<GallerySaveOutcome?>(null)
+    val gallerySaveOutcome: StateFlow<GallerySaveOutcome?> = _gallerySaveOutcome.asStateFlow()
 
     private val _cuts = mutableListOf<VideoCut>()
     val cuts: List<VideoCut> get() = _cuts.toList()
@@ -58,8 +82,103 @@ internal class VideoCutEditorViewModel : ViewModel() {
 
     private var retainedPlayer: ExoPlayer? = null
     private var retainedVideoUri: Uri? = null
+    private var retainedExporter: VideoCutExporter? = null
+    private var gallerySaveJob: Job? = null
+
+    var pendingGallerySaveFile: File? = null
     var savedPlaybackPositionMs: Long = 0L
         private set
+
+    fun getOrCreateExporter(context: Context): VideoCutExporter {
+        return retainedExporter ?: VideoCutExporter(context.applicationContext).also {
+            retainedExporter = it
+        }
+    }
+
+    fun startExport(
+        context: Context,
+        sourceUri: Uri,
+        outputFile: File,
+    ): Boolean {
+        if (_uiState.value.isExporting) return false
+        _exportOutcome.value = null
+        _gallerySaveOutcome.value = null
+        pendingGallerySaveFile = null
+        setExporting(exporting = true, progress = 0f)
+
+        val exporter = getOrCreateExporter(context)
+        exporter.export(
+            sourceUri = sourceUri,
+            cuts = cuts,
+            transitionSettings = _uiState.value.transitionSettings,
+            intro = activeIntroConfiguration,
+            outro = activeOutroConfiguration,
+            outputFile = outputFile,
+            onProgress = { progress ->
+                setExporting(exporting = true, progress = progress)
+            },
+            onComplete = { result ->
+                setExporting(exporting = false, progress = 0f)
+                result.fold(
+                    onSuccess = { exportedFile ->
+                        _exportOutcome.value = ExportOutcome.Succeeded(exportedFile)
+                    },
+                    onFailure = { error ->
+                        if (error !is CancellationException) {
+                            _exportOutcome.value = ExportOutcome.Failed(error)
+                        }
+                    },
+                )
+            },
+        )
+        return true
+    }
+
+    fun cancelExport() {
+        retainedExporter?.cancel()
+        setExporting(exporting = false, progress = 0f)
+    }
+
+    fun consumeExportOutcome(): ExportOutcome? {
+        val current = _exportOutcome.value
+        _exportOutcome.value = null
+        return current
+    }
+
+    fun saveExportedFileToGallery(
+        context: Context,
+        exportedFile: File,
+    ) {
+        saveExportedFileToGallery(
+            exportedFile = exportedFile,
+            gallerySaver = MediaStoreGalleryVideoSaver(context.applicationContext),
+        )
+    }
+
+    fun saveExportedFileToGallery(
+        exportedFile: File,
+        gallerySaver: GalleryVideoSaver,
+    ) {
+        if (gallerySaveJob?.isActive == true) return
+        _gallerySaveOutcome.value = null
+        gallerySaveJob = viewModelScope.launch {
+            val saveResult = gallerySaver.saveToGallery(exportedFile)
+            saveResult.fold(
+                onSuccess = {
+                    _gallerySaveOutcome.value = GallerySaveOutcome.Saved(exportedFile)
+                },
+                onFailure = { error ->
+                    _gallerySaveOutcome.value = GallerySaveOutcome.Failed(error)
+                },
+            )
+        }
+    }
+
+    fun consumeGallerySaveOutcome(): GallerySaveOutcome? {
+        val current = _gallerySaveOutcome.value
+        _gallerySaveOutcome.value = null
+        return current
+    }
 
     fun getOrCreatePlayer(context: Context, videoUri: Uri): ExoPlayer {
         val existing = retainedPlayer
@@ -97,6 +216,10 @@ internal class VideoCutEditorViewModel : ViewModel() {
 
     override fun onCleared() {
         super.onCleared()
+        gallerySaveJob?.cancel()
+        gallerySaveJob = null
+        retainedExporter?.release()
+        retainedExporter = null
         retainedPlayer?.release()
         retainedPlayer = null
         retainedVideoUri = null

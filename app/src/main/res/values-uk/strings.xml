@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">Немає</string>
+    <string name="demo_error_unknown">Невідома помилка</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">Увімкнути заставку</string>
+    <string name="demo_enable_outro">Увімкнути кінцівку</string>
+    <string name="demo_select_video">Вибрати відео</string>
+    <string name="demo_open_editor">Відкрити редактор відео</string>
+    <string name="demo_clear_files">Очистити тимчасові файли</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">Відео не вибрано</string>
+    <string name="demo_files_cleared">Тимчасові файли очищено</string>
+    <string name="demo_status_default_video">За замовчуванням: %1$s</string>
+    <string name="demo_status_selected_video">Вибрано: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">Експортовано: %1$s\nЗаставка: %2$s\nКінцівка: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">Не вдалося відкрити вибране відео.</string>
+    <string name="demo_error_read_video">Не вдалося прочитати вибране відео.</string>
+    <string name="demo_error_copy_video">Не вдалося скопіювати відео: %1$s</string>
+    <string name="demo_error_cleanup_failed">Помилка очищення: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">Неприпустима тривалість тестового відео.</string>
+    <string name="demo_error_read_sample_video">Не вдалося прочитати %1$s: %2$s</string>
+</resources>

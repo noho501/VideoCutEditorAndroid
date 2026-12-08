@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">없음</string>
+    <string name="demo_error_unknown">알 수 없는 오류</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">인트로 사용</string>
+    <string name="demo_enable_outro">아웃트로 사용</string>
+    <string name="demo_select_video">동영상 선택</string>
+    <string name="demo_open_editor">동영상 자르기 편집기 열기</string>
+    <string name="demo_clear_files">임시 파일 삭제</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">선택된 동영상 없음</string>
+    <string name="demo_files_cleared">임시 파일이 삭제되었습니다</string>
+    <string name="demo_status_default_video">기본: %1$s</string>
+    <string name="demo_status_selected_video">선택됨: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">내보냄: %1$s\n인트로: %2$s\n아웃트로: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">선택한 동영상을 열 수 없습니다.</string>
+    <string name="demo_error_read_video">선택한 동영상을 읽을 수 없습니다.</string>
+    <string name="demo_error_copy_video">선택한 동영상 복사 실패: %1$s</string>
+    <string name="demo_error_cleanup_failed">정리 실패: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">샘플 동영상 길이가 올바르지 않습니다.</string>
+    <string name="demo_error_read_sample_video">%1$s 파일을 읽을 수 없습니다: %2$s</string>
+</resources>

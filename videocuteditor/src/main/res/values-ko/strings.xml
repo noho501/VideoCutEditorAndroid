@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">취소</string>
+    <string name="vce_action_delete">삭제</string>
+    <string name="vce_action_ok">확인</string>
+    <string name="vce_action_close">닫기</string>
+    <string name="vce_common_done">완료</string>
+    <string name="vce_common_none">없음</string>
+    <string name="vce_common_template_default">템플릿 기본값</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">하이라이트 자르기</string>
+    <string name="vce_action_done_format">완료 (%1$d)</string>
+    <string name="vce_action_add_cut">구간 추가</string>
+    <string name="vce_action_cancel_export">내보내기 취소</string>
+    <string name="vce_action_cancel_preview">미리보기 취소</string>
+    <string name="vce_preparing_preview">미리보기 준비 중…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">동영상 재생 또는 일시정지</string>
+    <string name="vce_cd_preview_all">모든 구간 미리보기</string>
+    <string name="vce_cd_close_preview">미리보기 닫기</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">페이드</string>
+    <string name="vce_effect_zoom">줌</string>
+    <string name="vce_effect_wipe">와이프</string>
+    <string name="vce_effect_glitch">글리치</string>
+    <string name="vce_transition_slide">슬라이드</string>
+    <string name="vce_transition_cube">큐브</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">동영상이 너무 짧습니다</string>
+    <string name="vce_alert_video_too_short_message">각 구간은 최소 3초 이상이어야 합니다.</string>
+    <string name="vce_alert_nothing_to_preview_title">미리볼 항목이 없습니다</string>
+    <string name="vce_alert_nothing_to_preview_message">먼저 유효한 구간을 하나 이상 추가해 주세요.</string>
+    <string name="vce_alert_preview_error_title">미리보기 오류</string>
+    <string name="vce_alert_preview_error_fallback">이 미리보기를 재생할 수 없습니다.</string>
+    <string name="vce_alert_export_error_title">내보내기 오류</string>
+    <string name="vce_alert_save_error_title">저장 오류</string>
+    <string name="vce_alert_saved_title">저장됨</string>
+    <string name="vce_alert_saved_message">하이라이트 동영상이 갤러리에 저장되었습니다.</string>
+    <string name="vce_permission_denied_save">저장소 접근 권한이 거부되었습니다. 동영상을 갤러리에 저장하려면 권한을 허용해 주세요.</string>
+    <string name="vce_error_missing_video_track">원본 동영상에 비디오 트랙이 없습니다.</string>
+    <string name="vce_error_no_output_content">내보내기 전에 유효한 구간을 하나 이상 추가해 주세요.</string>
+    <string name="vce_error_insufficient_disk_space">선택한 클립을 병합할 저장 공간이 부족합니다.</string>
+    <string name="vce_error_no_valid_video">병합할 유효한 동영상 클립이 없습니다.</string>
+    <string name="vce_error_invalid_bookend_audio">선택한 오디오 파일에 유효한 오디오 트랙이 없습니다.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">인트로</string>
+    <string name="vce_bookend_outro">아웃트로</string>
+    <string name="vce_bookend_add_intro">+ 인트로 추가</string>
+    <string name="vce_bookend_add_outro">+ 아웃트로 추가</string>
+    <string name="vce_bookend_edit_intro">인트로 편집</string>
+    <string name="vce_bookend_edit_outro">아웃트로 편집</string>
+    <string name="vce_bookend_edit_action">편집</string>
+    <string name="vce_bookend_remove_intro">인트로 제거</string>
+    <string name="vce_bookend_remove_outro">아웃트로 제거</string>
+    <string name="vce_bookend_play_pause">재생 / 일시정지</string>
+    <string name="vce_bookend_loop">반복</string>
+    <string name="vce_bookend_duration">재생 시간</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">템플릿</string>
+    <string name="vce_bookend_template_sports_dynamic">스포츠 다이내믹</string>
+    <string name="vce_bookend_template_minimal">미니멀</string>
+    <string name="vce_bookend_template_broadcast">방송 스타일</string>
+    <string name="vce_bookend_template_championship">챔피언십</string>
+    <string name="vce_bookend_template_energy">에너지</string>
+    <string name="vce_bookend_template_retro">레트로</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">로고</string>
+    <string name="vce_bookend_select_replace">선택 / 변경</string>
+    <string name="vce_bookend_remove_logo">로고 제거</string>
+    <string name="vce_bookend_logo_settings">로고 설정</string>
+    <string name="vce_bookend_logo_size">로고 크기</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">레이아웃</string>
+    <string name="vce_bookend_layout_above">텍스트 위에 로고</string>
+    <string name="vce_bookend_layout_below">텍스트 아래에 로고</string>
+    <string name="vce_bookend_layout_left">왼쪽에 로고</string>
+    <string name="vce_bookend_layout_right">오른쪽에 로고</string>
+    <string name="vce_bookend_layout_logo_only">로고만</string>
+    <string name="vce_bookend_layout_text_only">텍스트만</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">등장 애니메이션</string>
+    <string name="vce_bookend_exit">퇴장 애니메이션</string>
+    <string name="vce_bookend_animation_duration">애니메이션 시간</string>
+    <string name="vce_bookend_effect_slide_up">위로 슬라이드</string>
+    <string name="vce_bookend_effect_slide_down">아래로 슬라이드</string>
+    <string name="vce_bookend_effect_slide_left">왼쪽으로 슬라이드</string>
+    <string name="vce_bookend_effect_slide_right">오른쪽으로 슬라이드</string>
+    <string name="vce_bookend_effect_reveal">나타나기</string>
+    <string name="vce_bookend_effect_bounce">바운스</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">배경</string>
+    <string name="vce_bookend_background_settings">배경 설정</string>
+    <string name="vce_bookend_bg_solid">단색</string>
+    <string name="vce_bookend_bg_gradient">그라데이션</string>
+    <string name="vce_bookend_bg_image">사용자 지정 이미지</string>
+    <string name="vce_bookend_first_color">첫 번째 색상</string>
+    <string name="vce_bookend_second_color">두 번째 색상</string>
+    <string name="vce_bookend_gradient_direction">그라데이션 방향</string>
+    <string name="vce_bookend_gradient_vertical">세로</string>
+    <string name="vce_bookend_gradient_horizontal">가로</string>
+    <string name="vce_bookend_gradient_diagonal">대각선</string>
+    <string name="vce_bookend_select_image">이미지 선택</string>
+    <string name="vce_bookend_remove_image">이미지 제거</string>
+    <string name="vce_bookend_aspect_fill">화면 채우기</string>
+    <string name="vce_bookend_image_scale">이미지 배율</string>
+    <string name="vce_bookend_horizontal_position">가로 위치</string>
+    <string name="vce_bookend_vertical_position">세로 위치</string>
+    <string name="vce_bookend_blur">흐림</string>
+    <string name="vce_bookend_dark_overlay">어두운 오버레이</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">테마 색상</string>
+    <string name="vce_bookend_custom_colors">사용자 지정 색상</string>
+    <string name="vce_bookend_primary">기본 색상</string>
+    <string name="vce_bookend_secondary">보조 색상</string>
+    <string name="vce_bookend_reset_colors">색상 초기화</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">제목</string>
+    <string name="vce_bookend_subtitle">부제목</string>
+    <string name="vce_bookend_title_settings">제목 스타일</string>
+    <string name="vce_bookend_subtitle_settings">부제목 스타일</string>
+    <string name="vce_bookend_visible">표시</string>
+    <string name="vce_bookend_font_family">글꼴</string>
+    <string name="vce_bookend_font_system">시스템</string>
+    <string name="vce_bookend_font_rounded">둥근체</string>
+    <string name="vce_bookend_font_serif">명조체</string>
+    <string name="vce_bookend_font_monospaced">고정폭</string>
+    <string name="vce_bookend_font_size">글꼴 크기</string>
+    <string name="vce_bookend_font_weight">글꼴 굵기</string>
+    <string name="vce_bookend_text_color">텍스트 색상</string>
+    <string name="vce_bookend_alignment">정렬</string>
+    <string name="vce_bookend_align_left">왼쪽</string>
+    <string name="vce_bookend_align_center">가운데</string>
+    <string name="vce_bookend_align_right">오른쪽</string>
+    <string name="vce_bookend_shadow">그림자</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">오디오</string>
+    <string name="vce_bookend_audio_selected">사용자 지정 오디오</string>
+    <string name="vce_bookend_select_audio">오디오 선택</string>
+    <string name="vce_bookend_replace_audio">오디오 변경</string>
+    <string name="vce_bookend_remove_audio">오디오 제거</string>
+    <string name="vce_bookend_volume">볼륨</string>
+    <string name="vce_bookend_fade_in">페이드 인</string>
+    <string name="vce_bookend_fade_out">페이드 아웃</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">사진 보관함</string>
+    <string name="vce_bookend_files">파일</string>
+    <string name="vce_bookend_unable_to_read_asset">이 파일을 읽을 수 없습니다.</string>
+    <string name="vce_bookend_default_intro_title">하이라이트</string>
+    <string name="vce_bookend_default_outro_title">시청해 주셔서 감사합니다</string>
+    <string name="vce_bookend_default_subtitle">부제목 입력</string>
+</resources>

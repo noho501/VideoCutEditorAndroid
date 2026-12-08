@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">Cancelar</string>
+    <string name="vce_action_delete">Excluir</string>
+    <string name="vce_action_ok">OK</string>
+    <string name="vce_action_close">Fechar</string>
+    <string name="vce_common_done">Concluir</string>
+    <string name="vce_common_none">Nenhum</string>
+    <string name="vce_common_template_default">Padrão do modelo</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">Cortar melhores momentos</string>
+    <string name="vce_action_done_format">Concluir (%1$d)</string>
+    <string name="vce_action_add_cut">Adicionar corte</string>
+    <string name="vce_action_cancel_export">Cancelar exportação</string>
+    <string name="vce_action_cancel_preview">Cancelar prévia</string>
+    <string name="vce_preparing_preview">Preparando prévia…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">Reproduzir ou pausar o vídeo</string>
+    <string name="vce_cd_preview_all">Pré-visualizar todos os cortes</string>
+    <string name="vce_cd_close_preview">Fechar prévia</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">Esmaecer</string>
+    <string name="vce_effect_zoom">Zoom</string>
+    <string name="vce_effect_wipe">Varredura</string>
+    <string name="vce_effect_glitch">Glitch</string>
+    <string name="vce_transition_slide">Deslizar</string>
+    <string name="vce_transition_cube">Cubo</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">Vídeo muito curto</string>
+    <string name="vce_alert_video_too_short_message">Cada corte deve ter pelo menos 3 segundos.</string>
+    <string name="vce_alert_nothing_to_preview_title">Nada para pré-visualizar</string>
+    <string name="vce_alert_nothing_to_preview_message">Adicione pelo menos um corte válido primeiro.</string>
+    <string name="vce_alert_preview_error_title">Erro na prévia</string>
+    <string name="vce_alert_preview_error_fallback">Não foi possível reproduzir esta prévia.</string>
+    <string name="vce_alert_export_error_title">Erro na exportação</string>
+    <string name="vce_alert_save_error_title">Erro ao salvar</string>
+    <string name="vce_alert_saved_title">Salvo</string>
+    <string name="vce_alert_saved_message">O vídeo de melhores momentos foi salvo na sua Galeria.</string>
+    <string name="vce_permission_denied_save">Acesso ao armazenamento negado. Conceda a permissão para salvar o vídeo na Galeria.</string>
+    <string name="vce_error_missing_video_track">O vídeo de origem não contém uma faixa de vídeo.</string>
+    <string name="vce_error_no_output_content">Adicione pelo menos um corte válido antes de exportar.</string>
+    <string name="vce_error_insufficient_disk_space">Não há espaço livre suficiente para unir os clipes selecionados.</string>
+    <string name="vce_error_no_valid_video">Não há clipes de vídeo válidos para unir.</string>
+    <string name="vce_error_invalid_bookend_audio">O arquivo de áudio selecionado não contém uma faixa de áudio válida.</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">Intro</string>
+    <string name="vce_bookend_outro">Encerramento</string>
+    <string name="vce_bookend_add_intro">+ Adicionar intro</string>
+    <string name="vce_bookend_add_outro">+ Adicionar encerramento</string>
+    <string name="vce_bookend_edit_intro">Editar intro</string>
+    <string name="vce_bookend_edit_outro">Editar encerramento</string>
+    <string name="vce_bookend_edit_action">Editar</string>
+    <string name="vce_bookend_remove_intro">Remover intro</string>
+    <string name="vce_bookend_remove_outro">Remover encerramento</string>
+    <string name="vce_bookend_play_pause">Reproduzir / Pausar</string>
+    <string name="vce_bookend_loop">Repetir</string>
+    <string name="vce_bookend_duration">Duração</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">Modelo</string>
+    <string name="vce_bookend_template_sports_dynamic">Esporte Dinâmico</string>
+    <string name="vce_bookend_template_minimal">Minimalista</string>
+    <string name="vce_bookend_template_broadcast">Transmissão</string>
+    <string name="vce_bookend_template_championship">Campeonato</string>
+    <string name="vce_bookend_template_energy">Energia</string>
+    <string name="vce_bookend_template_retro">Retrô</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">Logo</string>
+    <string name="vce_bookend_select_replace">Selecionar / Substituir</string>
+    <string name="vce_bookend_remove_logo">Remover logo</string>
+    <string name="vce_bookend_logo_settings">Ajustes do logo</string>
+    <string name="vce_bookend_logo_size">Tamanho do logo</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">Layout</string>
+    <string name="vce_bookend_layout_above">Logo acima do texto</string>
+    <string name="vce_bookend_layout_below">Logo abaixo do texto</string>
+    <string name="vce_bookend_layout_left">Logo à esquerda</string>
+    <string name="vce_bookend_layout_right">Logo à direita</string>
+    <string name="vce_bookend_layout_logo_only">Somente logo</string>
+    <string name="vce_bookend_layout_text_only">Somente texto</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">Entrada</string>
+    <string name="vce_bookend_exit">Saída</string>
+    <string name="vce_bookend_animation_duration">Duração da animação</string>
+    <string name="vce_bookend_effect_slide_up">Deslizar para cima</string>
+    <string name="vce_bookend_effect_slide_down">Deslizar para baixo</string>
+    <string name="vce_bookend_effect_slide_left">Deslizar para a esquerda</string>
+    <string name="vce_bookend_effect_slide_right">Deslizar para a direita</string>
+    <string name="vce_bookend_effect_reveal">Revelar</string>
+    <string name="vce_bookend_effect_bounce">Quicar</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">Plano de fundo</string>
+    <string name="vce_bookend_background_settings">Ajustes do plano de fundo</string>
+    <string name="vce_bookend_bg_solid">Cor sólida</string>
+    <string name="vce_bookend_bg_gradient">Gradiente</string>
+    <string name="vce_bookend_bg_image">Imagem personalizada</string>
+    <string name="vce_bookend_first_color">Primeira cor</string>
+    <string name="vce_bookend_second_color">Segunda cor</string>
+    <string name="vce_bookend_gradient_direction">Direção do gradiente</string>
+    <string name="vce_bookend_gradient_vertical">Vertical</string>
+    <string name="vce_bookend_gradient_horizontal">Horizontal</string>
+    <string name="vce_bookend_gradient_diagonal">Diagonal</string>
+    <string name="vce_bookend_select_image">Selecionar imagem</string>
+    <string name="vce_bookend_remove_image">Remover imagem</string>
+    <string name="vce_bookend_aspect_fill">Preencher quadro</string>
+    <string name="vce_bookend_image_scale">Escala da imagem</string>
+    <string name="vce_bookend_horizontal_position">Posição horizontal</string>
+    <string name="vce_bookend_vertical_position">Posição vertical</string>
+    <string name="vce_bookend_blur">Desfoque</string>
+    <string name="vce_bookend_dark_overlay">Camada escura</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">Cores do tema</string>
+    <string name="vce_bookend_custom_colors">Cores personalizadas</string>
+    <string name="vce_bookend_primary">Primária</string>
+    <string name="vce_bookend_secondary">Secundária</string>
+    <string name="vce_bookend_reset_colors">Redefinir cores</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">Título</string>
+    <string name="vce_bookend_subtitle">Subtítulo</string>
+    <string name="vce_bookend_title_settings">Estilo do título</string>
+    <string name="vce_bookend_subtitle_settings">Estilo do subtítulo</string>
+    <string name="vce_bookend_visible">Visível</string>
+    <string name="vce_bookend_font_family">Fonte</string>
+    <string name="vce_bookend_font_system">Sistema</string>
+    <string name="vce_bookend_font_rounded">Arredondada</string>
+    <string name="vce_bookend_font_serif">Serifada</string>
+    <string name="vce_bookend_font_monospaced">Monoespaçada</string>
+    <string name="vce_bookend_font_size">Tamanho da fonte</string>
+    <string name="vce_bookend_font_weight">Espessura da fonte</string>
+    <string name="vce_bookend_text_color">Cor do texto</string>
+    <string name="vce_bookend_alignment">Alinhamento</string>
+    <string name="vce_bookend_align_left">Esquerda</string>
+    <string name="vce_bookend_align_center">Centro</string>
+    <string name="vce_bookend_align_right">Direita</string>
+    <string name="vce_bookend_shadow">Sombra</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">Áudio</string>
+    <string name="vce_bookend_audio_selected">Áudio personalizado</string>
+    <string name="vce_bookend_select_audio">Selecionar áudio</string>
+    <string name="vce_bookend_replace_audio">Substituir áudio</string>
+    <string name="vce_bookend_remove_audio">Remover áudio</string>
+    <string name="vce_bookend_volume">Volume</string>
+    <string name="vce_bookend_fade_in">Fade in</string>
+    <string name="vce_bookend_fade_out">Fade out</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">Galeria de fotos</string>
+    <string name="vce_bookend_files">Arquivos</string>
+    <string name="vce_bookend_unable_to_read_asset">Não foi possível ler este arquivo.</string>
+    <string name="vce_bookend_default_intro_title">Melhores momentos</string>
+    <string name="vce_bookend_default_outro_title">Obrigado por assistir</string>
+    <string name="vce_bookend_default_subtitle">Seu subtítulo</string>
+</resources>

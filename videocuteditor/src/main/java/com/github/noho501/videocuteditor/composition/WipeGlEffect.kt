@@ -27,7 +27,7 @@ internal class WipeGlEffect(
     }
 
     override fun isNoOp(inputWidth: Int, inputHeight: Int): Boolean {
-        return transition != VideoTransition.WIPE || clip.trackIndex != 1
+        return transition != VideoTransition.WIPE || clip.trackIndex != TransitionFrameCalculator.TOP_TRACK_INDEX
     }
 }
 
@@ -54,10 +54,10 @@ private class WipeGlShaderProgram(
 
     override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
         try {
-            val (minX, maxX) = TransitionFrameCalculator.evaluateClipWipeBounds(
+            val (minX, maxX) = TransitionFrameCalculator.evaluateCompositionWipeBounds(
                 clip = clip,
                 transition = transition,
-                clipLocalTimeUs = presentationTimeUs,
+                compositionTimeUs = presentationTimeUs,
             )
             glProgram.use()
             glProgram.setSamplerTexIdUniform("uTexSampler", inputTexId, 0)

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">なし</string>
+    <string name="demo_error_unknown">不明なエラー</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">イントロを有効にする</string>
+    <string name="demo_enable_outro">アウトロを有効にする</string>
+    <string name="demo_select_video">動画を選択</string>
+    <string name="demo_open_editor">動画カットエディタを開く</string>
+    <string name="demo_clear_files">一時ファイルを削除</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">動画が選択されていません</string>
+    <string name="demo_files_cleared">一時ファイルを削除しました</string>
+    <string name="demo_status_default_video">デフォルト: %1$s</string>
+    <string name="demo_status_selected_video">選択中: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">書き出し完了: %1$s\nイントロ: %2$s\nアウトロ: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">選択した動画を開けません。</string>
+    <string name="demo_error_read_video">選択した動画を読み込めません。</string>
+    <string name="demo_error_copy_video">選択した動画のコピーに失敗しました: %1$s</string>
+    <string name="demo_error_cleanup_failed">削除に失敗しました: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">サンプル動画の長さが無効です。</string>
+    <string name="demo_error_read_sample_video">%1$s を読み込めません: %2$s</string>
+</resources>

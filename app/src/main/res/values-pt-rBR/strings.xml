@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Common -->
+    <string name="app_name">VideoCutEditor Demo</string>
+    <string name="demo_common_none">Nenhum</string>
+    <string name="demo_error_unknown">Erro desconhecido</string>
+
+    <!-- Main Screen Controls -->
+    <string name="demo_enable_intro">Ativar intro</string>
+    <string name="demo_enable_outro">Ativar encerramento</string>
+    <string name="demo_select_video">Selecionar vídeo</string>
+    <string name="demo_open_editor">Abrir editor de corte</string>
+    <string name="demo_clear_files">Limpar arquivos temporários</string>
+
+    <!-- Status Messages -->
+    <string name="demo_no_video_selected">Nenhum vídeo selecionado</string>
+    <string name="demo_files_cleared">Arquivos temporários limpos</string>
+    <string name="demo_status_default_video">Padrão: %1$s</string>
+    <string name="demo_status_selected_video">Selecionado: %1$s</string>
+    <string name="demo_bookend_summary_format">%1$s (%2$s)</string>
+    <string name="demo_status_exported">Exportado: %1$s\nIntro: %2$s\nEncerramento: %3$s</string>
+
+    <!-- Error Messages -->
+    <string name="demo_error_open_video">Não foi possível abrir o vídeo selecionado.</string>
+    <string name="demo_error_read_video">Não foi possível ler o vídeo selecionado.</string>
+    <string name="demo_error_copy_video">Falha ao copiar o vídeo selecionado: %1$s</string>
+    <string name="demo_error_cleanup_failed">Falha na limpeza: %1$s</string>
+    <string name="demo_error_invalid_sample_duration">A duração do vídeo de exemplo é inválida.</string>
+    <string name="demo_error_read_sample_video">Não foi possível ler %1$s: %2$s</string>
+</resources>

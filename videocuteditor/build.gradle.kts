@@ -80,7 +80,7 @@ publishing {
             version = (findProperty("version") as? String)
                 ?.takeIf { it.isNotBlank() && it != "unspecified" }
                 ?: (findProperty("VERSION_NAME") as? String)?.trim()?.takeIf { it.isNotEmpty() }
-                ?: "1.0"
+                ?: "1.1"
 
             afterEvaluate {
                 from(components["release"])

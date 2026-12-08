@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="vce_action_cancel">キャンセル</string>
+    <string name="vce_action_delete">削除</string>
+    <string name="vce_action_ok">OK</string>
+    <string name="vce_action_close">閉じる</string>
+    <string name="vce_common_done">完了</string>
+    <string name="vce_common_none">なし</string>
+    <string name="vce_common_template_default">テンプレート標準</string>
+
+    <!-- Main Editor -->
+    <string name="vce_title_cut_highlights">ハイライトをカット</string>
+    <string name="vce_action_done_format">完了 (%1$d)</string>
+    <string name="vce_action_add_cut">カットを追加</string>
+    <string name="vce_action_cancel_export">書き出しをキャンセル</string>
+    <string name="vce_action_cancel_preview">プレビューをキャンセル</string>
+    <string name="vce_preparing_preview">プレビューを準備中…</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="vce_cd_play_pause">動画を再生または一時停止</string>
+    <string name="vce_cd_preview_all">すべてのカットをプレビュー</string>
+    <string name="vce_cd_close_preview">プレビューを閉じる</string>
+
+    <!-- Transitions & Shared Effects -->
+    <string name="vce_effect_fade">フェード</string>
+    <string name="vce_effect_zoom">ズーム</string>
+    <string name="vce_effect_wipe">ワイプ</string>
+    <string name="vce_effect_glitch">グリッチ</string>
+    <string name="vce_transition_slide">スライド</string>
+    <string name="vce_transition_cube">キューブ</string>
+
+    <!-- Alerts & Errors -->
+    <string name="vce_alert_video_too_short_title">動画が短すぎます</string>
+    <string name="vce_alert_video_too_short_message">各カットは3秒以上である必要があります。</string>
+    <string name="vce_alert_nothing_to_preview_title">プレビュー対象がありません</string>
+    <string name="vce_alert_nothing_to_preview_message">有効なカットを1つ以上追加してください。</string>
+    <string name="vce_alert_preview_error_title">プレビューエラー</string>
+    <string name="vce_alert_preview_error_fallback">このプレビューを再生できません。</string>
+    <string name="vce_alert_export_error_title">書き出しエラー</string>
+    <string name="vce_alert_save_error_title">保存エラー</string>
+    <string name="vce_alert_saved_title">保存完了</string>
+    <string name="vce_alert_saved_message">ハイライト動画をギャラリーに保存しました。</string>
+    <string name="vce_permission_denied_save">ストレージへのアクセスが拒否されました。ギャラリーに保存するには権限を許可してください。</string>
+    <string name="vce_error_missing_video_track">元の動画に映像トラックが含まれていません。</string>
+    <string name="vce_error_no_output_content">書き出す前に有効なカットを1つ以上追加してください。</string>
+    <string name="vce_error_insufficient_disk_space">選択したクリップを結合するための空き容量が不足しています。</string>
+    <string name="vce_error_no_valid_video">結合できる有効な動画クリップがありません。</string>
+    <string name="vce_error_invalid_bookend_audio">選択した音声ファイルに有効な音声トラックが含まれていません。</string>
+
+    <!-- Intro & Outro: General -->
+    <string name="vce_bookend_intro">イントロ</string>
+    <string name="vce_bookend_outro">アウトロ</string>
+    <string name="vce_bookend_add_intro">+ イントロを追加</string>
+    <string name="vce_bookend_add_outro">+ アウトロを追加</string>
+    <string name="vce_bookend_edit_intro">イントロを編集</string>
+    <string name="vce_bookend_edit_outro">アウトロを編集</string>
+    <string name="vce_bookend_edit_action">編集</string>
+    <string name="vce_bookend_remove_intro">イントロを削除</string>
+    <string name="vce_bookend_remove_outro">アウトロを削除</string>
+    <string name="vce_bookend_play_pause">再生 / 一時停止</string>
+    <string name="vce_bookend_loop">ループ</string>
+    <string name="vce_bookend_duration">長さ</string>
+    <string name="vce_bookend_minus">−</string>
+    <string name="vce_bookend_plus">+</string>
+    <string name="vce_bookend_summary_template_duration">%1$s · %2$s</string>
+
+    <!-- Intro & Outro: Templates -->
+    <string name="vce_bookend_section_template">テンプレート</string>
+    <string name="vce_bookend_template_sports_dynamic">スポーツダイナミック</string>
+    <string name="vce_bookend_template_minimal">ミニマル</string>
+    <string name="vce_bookend_template_broadcast">ブロードキャスト</string>
+    <string name="vce_bookend_template_championship">チャンピオンシップ</string>
+    <string name="vce_bookend_template_energy">エナジー</string>
+    <string name="vce_bookend_template_retro">レトロ</string>
+
+    <!-- Intro & Outro: Logo -->
+    <string name="vce_bookend_section_logo">ロゴ</string>
+    <string name="vce_bookend_select_replace">選択 / 変更</string>
+    <string name="vce_bookend_remove_logo">ロゴを削除</string>
+    <string name="vce_bookend_logo_settings">ロゴ設定</string>
+    <string name="vce_bookend_logo_size">ロゴサイズ</string>
+
+    <!-- Intro & Outro: Layouts -->
+    <string name="vce_bookend_layout">レイアウト</string>
+    <string name="vce_bookend_layout_above">テキストの上にロゴ</string>
+    <string name="vce_bookend_layout_below">テキストの下にロゴ</string>
+    <string name="vce_bookend_layout_left">左にロゴ</string>
+    <string name="vce_bookend_layout_right">右にロゴ</string>
+    <string name="vce_bookend_layout_logo_only">ロゴのみ</string>
+    <string name="vce_bookend_layout_text_only">テキストのみ</string>
+
+    <!-- Intro & Outro: Animations -->
+    <string name="vce_bookend_entrance">開始アニメーション</string>
+    <string name="vce_bookend_exit">終了アニメーション</string>
+    <string name="vce_bookend_animation_duration">アニメーション時間</string>
+    <string name="vce_bookend_effect_slide_up">上へスライド</string>
+    <string name="vce_bookend_effect_slide_down">下へスライド</string>
+    <string name="vce_bookend_effect_slide_left">左へスライド</string>
+    <string name="vce_bookend_effect_slide_right">右へスライド</string>
+    <string name="vce_bookend_effect_reveal">リビール</string>
+    <string name="vce_bookend_effect_bounce">バウンス</string>
+
+    <!-- Intro & Outro: Background -->
+    <string name="vce_bookend_section_background">背景</string>
+    <string name="vce_bookend_background_settings">背景設定</string>
+    <string name="vce_bookend_bg_solid">単色</string>
+    <string name="vce_bookend_bg_gradient">グラデーション</string>
+    <string name="vce_bookend_bg_image">カスタム画像</string>
+    <string name="vce_bookend_first_color">第1カラー</string>
+    <string name="vce_bookend_second_color">第2カラー</string>
+    <string name="vce_bookend_gradient_direction">グラデーション方向</string>
+    <string name="vce_bookend_gradient_vertical">縦</string>
+    <string name="vce_bookend_gradient_horizontal">横</string>
+    <string name="vce_bookend_gradient_diagonal">斜め</string>
+    <string name="vce_bookend_select_image">画像を選択</string>
+    <string name="vce_bookend_remove_image">画像を削除</string>
+    <string name="vce_bookend_aspect_fill">フレームに合わせる</string>
+    <string name="vce_bookend_image_scale">画像スケール</string>
+    <string name="vce_bookend_horizontal_position">水平位置</string>
+    <string name="vce_bookend_vertical_position">垂直位置</string>
+    <string name="vce_bookend_blur">ぼかし</string>
+    <string name="vce_bookend_dark_overlay">ダークオーバーレイ</string>
+
+    <!-- Intro & Outro: Colors & Color Picker -->
+    <string name="vce_bookend_theme_colors">テーマカラー</string>
+    <string name="vce_bookend_custom_colors">カスタムカラー</string>
+    <string name="vce_bookend_primary">メインカラー</string>
+    <string name="vce_bookend_secondary">サブカラー</string>
+    <string name="vce_bookend_reset_colors">色をリセット</string>
+    <string name="vce_bookend_color_red">R</string>
+    <string name="vce_bookend_color_green">G</string>
+    <string name="vce_bookend_color_blue">B</string>
+
+    <!-- Intro & Outro: Typography -->
+    <string name="vce_bookend_title">タイトル</string>
+    <string name="vce_bookend_subtitle">サブタイトル</string>
+    <string name="vce_bookend_title_settings">タイトルスタイル</string>
+    <string name="vce_bookend_subtitle_settings">サブタイトルスタイル</string>
+    <string name="vce_bookend_visible">表示</string>
+    <string name="vce_bookend_font_family">フォント</string>
+    <string name="vce_bookend_font_system">システム</string>
+    <string name="vce_bookend_font_rounded">丸ゴシック</string>
+    <string name="vce_bookend_font_serif">明朝体</string>
+    <string name="vce_bookend_font_monospaced">等幅</string>
+    <string name="vce_bookend_font_size">フォントサイズ</string>
+    <string name="vce_bookend_font_weight">フォントの太さ</string>
+    <string name="vce_bookend_text_color">文字色</string>
+    <string name="vce_bookend_alignment">配置</string>
+    <string name="vce_bookend_align_left">左揃え</string>
+    <string name="vce_bookend_align_center">中央揃え</string>
+    <string name="vce_bookend_align_right">右揃え</string>
+    <string name="vce_bookend_shadow">影</string>
+
+    <!-- Intro & Outro: Audio -->
+    <string name="vce_bookend_audio">オーディオ</string>
+    <string name="vce_bookend_audio_selected">カスタム音声</string>
+    <string name="vce_bookend_select_audio">音声を選択</string>
+    <string name="vce_bookend_replace_audio">音声を変更</string>
+    <string name="vce_bookend_remove_audio">音声を削除</string>
+    <string name="vce_bookend_volume">音量</string>
+    <string name="vce_bookend_fade_in">フェードイン</string>
+    <string name="vce_bookend_fade_out">フェードアウト</string>
+
+    <!-- Intro & Outro: Media Picker & Defaults -->
+    <string name="vce_bookend_photo_library">フォトライブラリ</string>
+    <string name="vce_bookend_files">ファイル</string>
+    <string name="vce_bookend_unable_to_read_asset">このファイルを読み込めませんでした。</string>
+    <string name="vce_bookend_default_intro_title">ハイライト</string>
+    <string name="vce_bookend_default_outro_title">ご視聴ありがとうございました</string>
+    <string name="vce_bookend_default_subtitle">サブタイトルを入力</string>
+</resources>
