@@ -36,13 +36,14 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
+            <!-- Track 1 renders underneath Track 0 to match Media3 DefaultVideoCompositor z-order -->
             <TextureView
-                android:id="@+id/surfaceTrack0"
+                android:id="@+id/surfaceTrack1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 
             <TextureView
-                android:id="@+id/surfaceTrack1"
+                android:id="@+id/surfaceTrack0"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
 

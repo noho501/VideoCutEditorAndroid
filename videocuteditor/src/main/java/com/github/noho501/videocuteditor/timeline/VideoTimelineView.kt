@@ -136,6 +136,9 @@ class VideoTimelineView @JvmOverloads constructor(
     private var visibleThumbnailRange: IntRange? = null
     private var thumbnailLayoutHeight = 0
     private var thumbnailLayoutWidthPx = 0f
+    private var pendingThumbnailRefresh = false
+    private var pendingScrollSync = false
+    private val loadedThumbnailIndices = mutableSetOf<Int>()
 
     private val flingMonitorRunnable = object : Runnable {
         override fun run() {
@@ -260,6 +263,12 @@ class VideoTimelineView @JvmOverloads constructor(
         intro?.let { scrollContainer.addView(it, LayoutParams(bookendWidthPx, LayoutParams.MATCH_PARENT)) }
         outro?.let { scrollContainer.addView(it, LayoutParams(bookendWidthPx, LayoutParams.MATCH_PARENT)) }
         updateTimelineDimensions()
+        pendingScrollSync = true
+        pendingThumbnailRefresh = true
+        post {
+            setCurrentTime(currentTime, animated = false)
+            ensureThumbnailsLoaded()
+        }
     }
 
     /** Binds a source video URI and duration (seconds) to this timeline. */
@@ -271,9 +280,15 @@ class VideoTimelineView @JvmOverloads constructor(
         thumbnailProvider = TimelineThumbnailProvider(context, videoUri)
         hasPerformedInitialLayout = false
         visibleThumbnailRange = null
+        pendingScrollSync = true
+        pendingThumbnailRefresh = true
         updateTimelineDimensions()
         setCurrentTime(currentTime, animated = false)
         updateVisibleThumbnails()
+        post {
+            setCurrentTime(currentTime, animated = false)
+            ensureThumbnailsLoaded()
+        }
     }
 
     fun setCurrentTime(time: Double, animated: Boolean = false) {
@@ -328,21 +343,103 @@ class VideoTimelineView @JvmOverloads constructor(
     fun cancelThumbnailLoading() {
         thumbnailJobs.values.forEach { it.cancel() }
         thumbnailJobs.clear()
-        thumbnailViews.values.forEach { thumbnailsView.removeView(it) }
-        thumbnailViews.clear()
+        // Keep already-decoded thumbnail views so returning from another screen does not flash blank;
+        // remove only placeholder tiles that have not finished decoding yet.
+        val iterator = thumbnailViews.entries.iterator()
+        while (iterator.hasNext()) {
+            val (index, imageView) = iterator.next()
+            if (index !in loadedThumbnailIndices) {
+                thumbnailsView.removeView(imageView)
+                iterator.remove()
+            }
+        }
         visibleThumbnailRange = null
+        pendingThumbnailRefresh = true
         thumbnailProvider?.cancelPendingRequests()
     }
 
-    fun release() {
+    /**
+     * Ensures all visible thumbnail tiles are populated whenever this timeline is shown on screen.
+     * Safe to call repeatedly from Activity/Fragment lifecycle callbacks or layout passes.
+     */
+    fun ensureThumbnailsLoaded(force: Boolean = false) {
+        if (force) {
+            visibleThumbnailRange = null
+        }
+        updateVisibleThumbnails(force = force)
+    }
+
+    /**
+     * Clears any transient touch, fling, or scrubbing flags so backgrounding or child-consumed
+     * gestures can never leave playhead updates or thumbnail loading blocked.
+     */
+    fun resetTransientInteractionState() {
         removeCallbacks(flingMonitorRunnable)
+        isTouchingTimeline = false
+        isFlinging = false
+        val previous = interaction
+        if (previous != Interaction.IDLE) {
+            interaction = Interaction.IDLE
+            onInteractionChanged?.invoke(Interaction.IDLE)
+            if (previous == Interaction.USER_SCRUBBING) {
+                onScrubbingChanged?.invoke(false)
+            }
+        }
+    }
+
+    fun release() {
+        resetTransientInteractionState()
         releaseThumbnailEngine()
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        pendingThumbnailRefresh = true
+        post { ensureThumbnailsLoaded() }
     }
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        removeCallbacks(flingMonitorRunnable)
-        cancelThumbnailLoading()
+        resetTransientInteractionState()
+        clearAllThumbnailViews()
+        thumbnailProvider?.cancelPendingRequests()
+    }
+
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == View.VISIBLE) {
+            pendingThumbnailRefresh = true
+            post { ensureThumbnailsLoaded() }
+        } else {
+            resetTransientInteractionState()
+        }
+    }
+
+    override fun onVisibilityChanged(changedView: View, visibility: Int) {
+        super.onVisibilityChanged(changedView, visibility)
+        if (visibility == View.VISIBLE && isShown) {
+            pendingThumbnailRefresh = true
+            post { ensureThumbnailsLoaded() }
+        }
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        if (width <= 0 || height <= 0) return
+        if (pendingScrollSync && scrollContainer.width > 0) {
+            pendingScrollSync = false
+            post { setCurrentTime(currentTime, animated = false) }
+        }
+        if (thumbnailProvider != null &&
+            isShown &&
+            windowVisibility == View.VISIBLE &&
+            scrollView.width > 0 &&
+            thumbnailsView.height > 0 &&
+            (pendingThumbnailRefresh || thumbnailViews.isEmpty())
+        ) {
+            pendingThumbnailRefresh = false
+            post { updateVisibleThumbnails() }
+        }
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
@@ -354,15 +451,28 @@ class VideoTimelineView @JvmOverloads constructor(
             hasPerformedInitialLayout = true
             post { setCurrentTime(currentTime, animated = false) }
         }
-        post { updateVisibleThumbnails() }
+        post { ensureThumbnailsLoaded() }
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        scaleGestureDetector.onTouchEvent(ev)
-        if (scaleGestureDetector.isInProgress) {
-            return true
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            isTouchingTimeline = true
         }
-        return super.dispatchTouchEvent(ev)
+        scaleGestureDetector.onTouchEvent(ev)
+        val handled = if (scaleGestureDetector.isInProgress) {
+            true
+        } else {
+            super.dispatchTouchEvent(ev)
+        }
+        if (ev.actionMasked == MotionEvent.ACTION_UP || ev.actionMasked == MotionEvent.ACTION_CANCEL) {
+            isTouchingTimeline = false
+            // If a child (e.g. Intro/Outro button or CutOverlayView) consumed ACTION_UP after
+            // TimelineScrollView interrupted a fling on ACTION_DOWN, settle scrubbing cleanly.
+            if (interaction == Interaction.USER_SCRUBBING && !isFlinging) {
+                finishScrubbing()
+            }
+        }
+        return handled
     }
 
     private fun configureOverlay() {
@@ -521,12 +631,24 @@ class VideoTimelineView @JvmOverloads constructor(
         }
     }
 
-    private fun updateVisibleThumbnails() {
+    private fun updateVisibleThumbnails(force: Boolean = false) {
+        val scope = timelineScope
+        val provider = thumbnailProvider
+        if (scope == null || provider == null) return
+        if (!isAttachedToWindow || !isShown || windowVisibility != View.VISIBLE) {
+            pendingThumbnailRefresh = true
+            return
+        }
+
         val viewportWidth = scrollView.width.toFloat()
         val trackHeight = thumbnailsView.height
         val contentWidth = coordinateSpace.contentWidth
         val tileWidth = thumbnailWidthPx
-        if (viewportWidth <= 0f || trackHeight <= 0 || contentWidth <= 0f || tileWidth <= 0f) return
+        if (viewportWidth <= 0f || trackHeight <= 0 || contentWidth <= 0f || tileWidth <= 0f) {
+            pendingThumbnailRefresh = true
+            return
+        }
+        pendingThumbnailRefresh = false
 
         val inset = leftInsetPx.toFloat()
         val visibleMinX = max(0f, scrollView.scrollX - inset)
@@ -536,7 +658,13 @@ class VideoTimelineView @JvmOverloads constructor(
         val range = firstIndex..lastIndex
 
         val layoutChanged = thumbnailLayoutHeight != trackHeight || thumbnailLayoutWidthPx != tileWidth
-        if (!layoutChanged && visibleThumbnailRange == range) return
+        val hasMissingVisibleTiles = range.any { index ->
+            val x = index * tileWidth
+            x < contentWidth &&
+                (!thumbnailViews.containsKey(index) ||
+                    (index !in loadedThumbnailIndices && !thumbnailJobs.containsKey(index)))
+        }
+        if (!force && !layoutChanged && visibleThumbnailRange == range && !hasMissingVisibleTiles) return
         visibleThumbnailRange = range
         thumbnailLayoutHeight = trackHeight
         thumbnailLayoutWidthPx = tileWidth
@@ -557,27 +685,31 @@ class VideoTimelineView @JvmOverloads constructor(
             if (index !in range) {
                 thumbnailsView.removeView(imageView)
                 iterator.remove()
+                loadedThumbnailIndices.remove(index)
                 thumbnailJobs.remove(index)?.cancel()
             }
         }
 
-        val scope = timelineScope ?: return
-        val provider = thumbnailProvider ?: return
         for (index in range) {
-            if (thumbnailViews.containsKey(index)) continue
             val x = index * tileWidth
             if (x >= contentWidth) continue
 
+            val existingView = thumbnailViews[index]
+            if (existingView != null && (index in loadedThumbnailIndices || thumbnailJobs.containsKey(index))) {
+                continue
+            }
+
             val w = min(tileWidth, contentWidth - x)
-            val imageView = ImageView(context).apply {
+            val imageView = existingView ?: ImageView(context).apply {
                 scaleType = ImageView.ScaleType.CENTER_CROP
                 setBackgroundColor(Color.parseColor("#1A2329"))
+            }.also { created ->
+                val lp = LayoutParams(w.roundToInt().coerceAtLeast(1), trackHeight).apply {
+                    leftMargin = x.roundToInt()
+                }
+                thumbnailsView.addView(created, lp)
+                thumbnailViews[index] = created
             }
-            val lp = LayoutParams(w.roundToInt().coerceAtLeast(1), trackHeight).apply {
-                leftMargin = x.roundToInt()
-            }
-            thumbnailsView.addView(imageView, lp)
-            thumbnailViews[index] = imageView
 
             val sampleTime = min(
                 max(0.0, duration - 1.0 / 30.0),
@@ -585,17 +717,30 @@ class VideoTimelineView @JvmOverloads constructor(
             )
             val cacheKey = (sampleTime * 10.0).roundToInt()
             thumbnailJobs[index] = scope.launch {
-                val bitmap = provider.thumbnail(sampleTime, cacheKey)
-                if (thumbnailViews[index] === imageView && bitmap != null) {
-                    imageView.setImageBitmap(bitmap)
+                try {
+                    val bitmap = provider.thumbnail(sampleTime, cacheKey)
+                    if (thumbnailViews[index] === imageView && bitmap != null && !bitmap.isRecycled) {
+                        imageView.setImageBitmap(bitmap)
+                        loadedThumbnailIndices.add(index)
+                    }
+                } finally {
+                    thumbnailJobs.remove(index)
                 }
-                thumbnailJobs.remove(index)
             }
         }
     }
 
+    private fun clearAllThumbnailViews() {
+        thumbnailJobs.values.forEach { it.cancel() }
+        thumbnailJobs.clear()
+        thumbnailViews.values.forEach { thumbnailsView.removeView(it) }
+        thumbnailViews.clear()
+        loadedThumbnailIndices.clear()
+        visibleThumbnailRange = null
+    }
+
     private fun releaseThumbnailEngine() {
-        cancelThumbnailLoading()
+        clearAllThumbnailViews()
         timelineScope?.cancel()
         timelineScope = null
         thumbnailProvider?.release()

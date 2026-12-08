@@ -17,7 +17,9 @@ data class TransitionFrameState(
 
 /**
  * Pure math evaluator for all 7 [VideoTransition] modes.
- * Track 1 renders on top of Track 0 in Media3's compositor, so fade/wipe roles account for z-order.
+ * Media3's DefaultVideoCompositor draws inputs in reverse index order (Track 1 first, then
+ * Track 0 on top), and CutPreviewActivity stacks surfaceTrack0 above surfaceTrack1 to match,
+ * so Track 0 is always the top compositing layer in both preview and export.
  */
 object TransitionFrameCalculator {
 
@@ -25,7 +27,9 @@ object TransitionFrameCalculator {
     private const val ZOOM_OUT_SCALE = 1.18f
     private const val ZOOM_IN_START_SCALE = 0.82f
     private const val CUBE_MIN_SCALE = 0.72f
-    private const val CUBE_SHIFT_FRACTION = 0.55f
+    // (1.0 + CUBE_MIN_SCALE) / 2 = 0.86 keeps outgoing and incoming cube faces touching edge-to-edge
+    // with zero overlap across the entire [0..1] transition while staying within Media3 NDC bounds.
+    private const val CUBE_SHIFT_FRACTION = 0.86f
     private const val GLITCH_MAX_JITTER_FRACTION = 0.025f
 
     fun evaluate(
@@ -58,10 +62,10 @@ object TransitionFrameCalculator {
             VideoTransition.NONE -> TransitionFrameState()
             VideoTransition.FADE -> evaluateFade(progress, isIncoming, isTopTrack)
             VideoTransition.SLIDE -> evaluateSlide(progress, isIncoming)
-            VideoTransition.ZOOM -> evaluateZoom(progress, isIncoming)
+            VideoTransition.ZOOM -> evaluateZoom(progress, isIncoming, isTopTrack)
             VideoTransition.WIPE -> evaluateWipe(progress, isIncoming, isTopTrack)
             VideoTransition.CUBE -> evaluateCube(progress, isIncoming)
-            VideoTransition.GLITCH -> evaluateGlitch(progress, isIncoming)
+            VideoTransition.GLITCH -> evaluateGlitch(progress, isIncoming, isTopTrack)
         }
     }
 
@@ -79,6 +83,19 @@ object TransitionFrameCalculator {
         val backgroundAnchorX = (ndcShiftX / divisor).coerceIn(-1f, 1f)
         val overlayAnchorX = (-ndcShiftX / divisor).coerceIn(-1f, 1f)
         return backgroundAnchorX to overlayAnchorX
+    }
+
+    /**
+     * Evaluates Wipe shader crop bounds from a Media3 composition-timeline timestamp
+     * (as received by GlShaderProgram.drawFrame after ExternalTextureManager adds offsetToAddUs).
+     */
+    fun evaluateCompositionWipeBounds(
+        clip: ScheduledClip,
+        transition: VideoTransition,
+        compositionTimeUs: Long,
+    ): Pair<Float, Float> {
+        val clipLocalTimeUs = (compositionTimeUs - clip.timelineStartUs).coerceIn(0L, clip.durationUs)
+        return evaluateClipWipeBounds(clip, transition, clipLocalTimeUs)
     }
 
     /** Evaluates Wipe shader crop bounds in clip-local coordinates for a single clip. */
@@ -125,18 +142,23 @@ object TransitionFrameCalculator {
         return TransitionFrameState(translationXFraction = translationX)
     }
 
-    private fun evaluateZoom(progress: Float, isIncoming: Boolean): TransitionFrameState {
-        return if (isIncoming) {
-            TransitionFrameState(
-                alpha = progress,
-                scale = ZOOM_IN_START_SCALE + (1f - ZOOM_IN_START_SCALE) * progress,
-            )
-        } else {
-            TransitionFrameState(
-                alpha = 1f - progress,
-                scale = 1f + (ZOOM_OUT_SCALE - 1f) * progress,
-            )
+    private fun evaluateZoom(
+        progress: Float,
+        isIncoming: Boolean,
+        isTopTrack: Boolean,
+    ): TransitionFrameState {
+        // Keep the bottom track opaque and ramp the top track so zoom blending never dips to black.
+        val alpha = when {
+            isTopTrack && isIncoming -> progress
+            isTopTrack && !isIncoming -> 1f - progress
+            else -> 1f
         }
+        val scale = if (isIncoming) {
+            ZOOM_IN_START_SCALE + (1f - ZOOM_IN_START_SCALE) * progress
+        } else {
+            1f + (ZOOM_OUT_SCALE - 1f) * progress
+        }
+        return TransitionFrameState(alpha = alpha, scale = scale)
     }
 
     private fun evaluateWipe(
@@ -167,18 +189,24 @@ object TransitionFrameCalculator {
         }
     }
 
-    private fun evaluateGlitch(progress: Float, isIncoming: Boolean): TransitionFrameState {
+    private fun evaluateGlitch(
+        progress: Float,
+        isIncoming: Boolean,
+        isTopTrack: Boolean,
+    ): TransitionFrameState {
         val sliceIndex = floor(progress * GLITCH_SLICES).toInt().coerceIn(0, GLITCH_SLICES - 1)
         val stepProgress = (sliceIndex + 1).toFloat() / GLITCH_SLICES.toFloat()
         val direction = if (sliceIndex % 2 == 0) 1f else -1f
         val jitter = direction * GLITCH_MAX_JITTER_FRACTION * (1f - stepProgress)
 
-        return if (isIncoming) {
-            TransitionFrameState(alpha = stepProgress, translationXFraction = jitter)
-        } else {
-            TransitionFrameState(alpha = 1f - stepProgress, translationXFraction = -jitter)
+        val alpha = when {
+            isTopTrack && isIncoming -> stepProgress
+            isTopTrack && !isIncoming -> 1f - stepProgress
+            else -> 1f
         }
+        val translationX = if (isIncoming) jitter else -jitter
+        return TransitionFrameState(alpha = alpha, translationXFraction = translationX)
     }
 
-    private const val TOP_TRACK_INDEX = 1
+    internal const val TOP_TRACK_INDEX = 0
 }

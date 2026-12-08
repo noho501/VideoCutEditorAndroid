@@ -206,17 +206,26 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     override fun onStart() {
         super.onStart()
         viewModel.restorePlayerAfterBackground()
+        binding.timelineView.ensureThumbnailsLoaded()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        binding.timelineView.ensureThumbnailsLoaded()
     }
 
     override fun onStop() {
         super.onStop()
+        binding.timelineView.resetTransientInteractionState()
         binding.timelineView.cancelThumbnailLoading()
         cancelPreviewPreparation()
         if (!isChangingConfigurations) {
             // Free hardware video codec while CutPreviewActivity or another screen is foreground,
             // while keeping playback running seamlessly across device rotations.
             viewModel.releaseHardwareDecoderForBackground()
-            if (interactionMode == InteractionMode.PLAYING) {
+            if (interactionMode == InteractionMode.PLAYING ||
+                interactionMode == InteractionMode.USER_SCRUBBING
+            ) {
                 interactionMode = InteractionMode.IDLE
             }
             viewModel.updatePlayingOnly(false)
@@ -592,6 +601,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
 
     private fun openBookendEditor(isIntro: Boolean) {
         if (previewRequestId != null || interactionMode == InteractionMode.EXPORTING) return
+        binding.timelineView.resetTransientInteractionState()
         player?.pause()
         interactionMode = InteractionMode.IDLE
         viewModel.updatePlayingOnly(false)
