@@ -18,7 +18,9 @@ interface GalleryVideoSaver {
     suspend fun saveToGallery(sourceFile: File): Result<Unit>
 }
 
-class MediaStoreGalleryVideoSaver(private val context: Context) : GalleryVideoSaver {
+class MediaStoreGalleryVideoSaver(context: Context) : GalleryVideoSaver {
+
+    private val appContext = context.applicationContext
 
     override suspend fun saveToGallery(sourceFile: File): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
@@ -34,7 +36,7 @@ class MediaStoreGalleryVideoSaver(private val context: Context) : GalleryVideoSa
     }
 
     private fun saveWithScopedMediaStore(sourceFile: File) {
-        val resolver = context.contentResolver
+        val resolver = appContext.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.Video.Media.DISPLAY_NAME, sourceFile.name)
             put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
@@ -74,7 +76,7 @@ class MediaStoreGalleryVideoSaver(private val context: Context) : GalleryVideoSa
         val destination = File(moviesDir, sourceFile.name)
         sourceFile.copyTo(destination, overwrite = true)
         MediaScannerConnection.scanFile(
-            context,
+            appContext,
             arrayOf(destination.absolutePath),
             arrayOf("video/mp4"),
             null,

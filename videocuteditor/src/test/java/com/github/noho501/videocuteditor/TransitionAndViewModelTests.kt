@@ -5,11 +5,21 @@ import com.github.noho501.videocuteditor.composition.TransitionScheduleCalculato
 import com.github.noho501.videocuteditor.model.VideoCut
 import com.github.noho501.videocuteditor.model.VideoTransition
 import com.github.noho501.videocuteditor.model.VideoTransitionSettings
+import com.github.noho501.videocuteditor.storage.GalleryVideoSaver
 import com.github.noho501.videocuteditor.ui.VideoCutEditorViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 /**
  * Verifies transition scheduling, all 7 transition frame evaluations, and ViewModel list operations.
@@ -249,6 +259,44 @@ class TransitionAndViewModelTests {
             val outgoingRightEdge = outgoing.translationXFraction + outgoing.scale / 2f
             val incomingLeftEdge = incoming.translationXFraction - incoming.scale / 2f
             assertEquals("Cube seam mismatch at ${timeUs}us", outgoingRightEdge, incomingLeftEdge, 0.001f)
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun viewModelRetainsExportAndGalleryOutcomeAcrossUiReattachment() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val vm = VideoCutEditorViewModel()
+            vm.setExporting(exporting = true, progress = 0.62f)
+            assertTrue(vm.uiState.value.isExporting)
+            assertTrue(vm.uiState.value.isBusy)
+            assertEquals(620, vm.uiState.value.exportProgressScaled)
+
+            val fakeFile = File("exported_highlight.mp4")
+            val fakeSaver = object : GalleryVideoSaver {
+                override suspend fun saveToGallery(sourceFile: File): Result<Unit> = Result.success(Unit)
+            }
+            vm.saveExportedFileToGallery(
+                exportedFile = fakeFile,
+                gallerySaver = fakeSaver,
+            )
+            advanceUntilIdle()
+
+            // Outcome remains available for a recreated Activity until explicitly consumed.
+            val pending = vm.gallerySaveOutcome.value
+            assertTrue(pending is VideoCutEditorViewModel.GallerySaveOutcome.Saved)
+            assertEquals(fakeFile, (pending as VideoCutEditorViewModel.GallerySaveOutcome.Saved).file)
+
+            assertEquals(pending, vm.consumeGallerySaveOutcome())
+            assertNull(vm.gallerySaveOutcome.value)
+
+            vm.cancelExport()
+            assertFalse(vm.uiState.value.isExporting)
+            assertEquals(0, vm.uiState.value.exportProgressScaled)
+        } finally {
+            Dispatchers.resetMain()
         }
     }
 }

@@ -54,8 +54,6 @@ import com.github.noho501.videocuteditor.model.VideoTransition
 import com.github.noho501.videocuteditor.model.VideoTransitionSettings
 import com.github.noho501.videocuteditor.storage.AndroidVideoMetadataReader
 import com.github.noho501.videocuteditor.storage.BookendTransferStore
-import com.github.noho501.videocuteditor.storage.GalleryVideoSaver
-import com.github.noho501.videocuteditor.storage.MediaStoreGalleryVideoSaver
 import com.github.noho501.videocuteditor.storage.VideoBookendPreferences
 import com.github.noho501.videocuteditor.storage.VideoCutFileManager
 import com.github.noho501.videocuteditor.storage.VideoMetadata
@@ -102,13 +100,11 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     private var scrubSeekController: ScrubSeekController? = null
     private var interactionMode: InteractionMode = InteractionMode.IDLE
 
-    private lateinit var exporter: VideoCutExporter
-    private lateinit var gallerySaver: GalleryVideoSaver
     private lateinit var cutAdapter: CutItemAdapter
 
     private var previewJob: Job? = null
     private var previewRequestId: UUID? = null
-    private var pendingGallerySaveFile: File? = null
+    private var activeAlertDialog: AlertDialog? = null
 
     private var editingBookendIsIntro: Boolean = true
     private var introTimelineButton: LinearLayout? = null
@@ -134,8 +130,8 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     private val legacyStoragePermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
-        val pendingFile = pendingGallerySaveFile
-        pendingGallerySaveFile = null
+        val pendingFile = viewModel.pendingGallerySaveFile
+        viewModel.pendingGallerySaveFile = null
         if (pendingFile == null) return@registerForActivityResult
         if (granted) {
             saveFileAndComplete(pendingFile)
@@ -184,9 +180,6 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
             initialOutro = initialOutro,
         )
 
-        exporter = VideoCutExporter(this)
-        gallerySaver = MediaStoreGalleryVideoSaver(this)
-
         binding = DataBindingUtil.setContentView(this, R.layout.activity_video_cut_editor)
         binding.handlers = this
         binding.uiState = viewModel.uiState.value
@@ -229,21 +222,20 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
                 interactionMode = InteractionMode.IDLE
             }
             viewModel.updatePlayingOnly(false)
-            if (interactionMode == InteractionMode.EXPORTING && isFinishing) {
-                exporter.cancel()
+            if (viewModel.uiState.value.isExporting && isFinishing) {
+                viewModel.cancelExport()
             }
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        activeAlertDialog?.dismiss()
+        activeAlertDialog = null
         bookendThumbJob?.cancel()
         cancelPreviewPreparation()
         if (isFinishing) {
-            exporter.release()
             PreviewCompositionCache.clear()
-        } else {
-            exporter.cancel()
         }
         scrubSeekController?.release()
         scrubSeekController = null
@@ -262,15 +254,16 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
 
     override fun onCancelClicked() {
         cancelPreviewPreparation()
-        if (interactionMode == InteractionMode.EXPORTING) {
-            exporter.cancel()
+        if (viewModel.uiState.value.isExporting) {
+            viewModel.cancelExport()
+            interactionMode = InteractionMode.IDLE
         }
         setResult(Activity.RESULT_CANCELED)
         finish()
     }
 
     override fun onDoneClicked() {
-        if (previewRequestId != null || interactionMode == InteractionMode.EXPORTING) return
+        if (previewRequestId != null || viewModel.uiState.value.isExporting) return
         viewModel.normalizeCuts()
         syncViewsWithModel(scrollToSelected = false)
 
@@ -289,39 +282,10 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
         interactionMode = InteractionMode.EXPORTING
         player?.pause()
         viewModel.updatePlayingOnly(false)
-        viewModel.setExporting(exporting = true, progress = 0f)
-
-        exporter.export(
+        viewModel.startExport(
+            context = applicationContext,
             sourceUri = videoUri,
-            cuts = viewModel.cuts,
-            transitionSettings = viewModel.uiState.value.transitionSettings,
-            intro = viewModel.activeIntroConfiguration,
-            outro = viewModel.activeOutroConfiguration,
             outputFile = outputFile,
-            onProgress = { progress ->
-                viewModel.setExporting(exporting = true, progress = progress)
-            },
-            onComplete = { result ->
-                interactionMode = InteractionMode.IDLE
-                viewModel.setExporting(exporting = false, progress = 0f)
-                result.fold(
-                    onSuccess = { exportedFile ->
-                        if (autoSaveToGallery) {
-                            persistToGalleryOrRequestPermission(exportedFile)
-                        } else {
-                            finishWithExportedFile(exportedFile)
-                        }
-                    },
-                    onFailure = { error ->
-                        if (error !is CancellationException) {
-                            presentAlert(
-                                title = getString(R.string.vce_alert_export_error_title),
-                                message = error.localizedDescription(),
-                            )
-                        }
-                    },
-                )
-            },
         )
     }
 
@@ -382,7 +346,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     }
 
     override fun onPreviewClicked() {
-        if (previewRequestId != null || interactionMode == InteractionMode.EXPORTING) return
+        if (previewRequestId != null || viewModel.uiState.value.isExporting) return
         val metadata = videoMetadata ?: return
         val selectedCuts = VideoCutValidator.clampedCuts(viewModel.cuts, metadata.durationSec)
         if (selectedCuts.isEmpty()) {
@@ -418,8 +382,9 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
 
         previewJob = lifecycleScope.launch {
             try {
+                val bookendSession = viewModel.getOrCreateExporter(applicationContext).bookendSession
                 val introBookend = activeIntro?.let { cfg ->
-                    val audio = exporter.bookendSession.preparePreviewAudio(cfg)
+                    val audio = bookendSession.preparePreviewAudio(cfg)
                     PreviewBookendMedia(
                         configuration = cfg.validated(),
                         audioFile = audio?.first,
@@ -427,7 +392,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
                     )
                 }
                 val outroBookend = activeOutro?.let { cfg ->
-                    val audio = exporter.bookendSession.preparePreviewAudio(cfg)
+                    val audio = bookendSession.preparePreviewAudio(cfg)
                     PreviewBookendMedia(
                         configuration = cfg.validated(),
                         audioFile = audio?.first,
@@ -474,9 +439,8 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
             cancelPreviewPreparation()
             return
         }
-        exporter.cancel()
+        viewModel.cancelExport()
         interactionMode = InteractionMode.IDLE
-        viewModel.setExporting(exporting = false, progress = 0f)
     }
 
     // endregion
@@ -600,7 +564,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     }
 
     private fun openBookendEditor(isIntro: Boolean) {
-        if (previewRequestId != null || interactionMode == InteractionMode.EXPORTING) return
+        if (previewRequestId != null || viewModel.uiState.value.isExporting) return
         binding.timelineView.resetTransientInteractionState()
         player?.pause()
         interactionMode = InteractionMode.IDLE
@@ -726,7 +690,9 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
         val exoPlayer = viewModel.getOrCreatePlayer(applicationContext, videoUri)
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                if (interactionMode != InteractionMode.USER_SCRUBBING) {
+                if (interactionMode != InteractionMode.USER_SCRUBBING &&
+                    !viewModel.uiState.value.isExporting
+                ) {
                     interactionMode = if (isPlaying) InteractionMode.PLAYING else InteractionMode.IDLE
                 }
                 viewModel.updatePlayingOnly(isPlaying)
@@ -739,7 +705,11 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
         binding.playerView.player = exoPlayer
 
         val isPlayingNow = exoPlayer.isPlaying || exoPlayer.playWhenReady
-        interactionMode = if (isPlayingNow) InteractionMode.PLAYING else InteractionMode.IDLE
+        interactionMode = when {
+            viewModel.uiState.value.isExporting -> InteractionMode.EXPORTING
+            isPlayingNow -> InteractionMode.PLAYING
+            else -> InteractionMode.IDLE
+        }
         viewModel.updatePlaybackTime(
             currentTimeSec = exoPlayer.currentPosition.coerceAtLeast(0L) / 1000.0,
             isPlaying = isPlayingNow,
@@ -800,9 +770,61 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     private fun observeUiState() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState.collect { state ->
-                    binding.uiState = state
-                    binding.executePendingBindings()
+                launch {
+                    viewModel.uiState.collect { state ->
+                        if (state.isExporting) {
+                            interactionMode = InteractionMode.EXPORTING
+                        } else if (interactionMode == InteractionMode.EXPORTING) {
+                            interactionMode = InteractionMode.IDLE
+                        }
+                        binding.uiState = state
+                        binding.executePendingBindings()
+                    }
+                }
+                launch {
+                    viewModel.exportOutcome.collect { outcome ->
+                        if (outcome == null) return@collect
+                        viewModel.consumeExportOutcome()
+                        interactionMode = InteractionMode.IDLE
+                        when (outcome) {
+                            is VideoCutEditorViewModel.ExportOutcome.Succeeded -> {
+                                if (autoSaveToGallery) {
+                                    persistToGalleryOrRequestPermission(outcome.file)
+                                } else {
+                                    finishWithExportedFile(outcome.file)
+                                }
+                            }
+                            is VideoCutEditorViewModel.ExportOutcome.Failed -> {
+                                presentAlert(
+                                    title = getString(R.string.vce_alert_export_error_title),
+                                    message = outcome.error.localizedDescription(),
+                                )
+                            }
+                        }
+                    }
+                }
+                launch {
+                    viewModel.gallerySaveOutcome.collect { outcome ->
+                        when (outcome) {
+                            null -> Unit
+                            is VideoCutEditorViewModel.GallerySaveOutcome.Saved -> {
+                                presentAlert(
+                                    title = getString(R.string.vce_alert_saved_title),
+                                    message = getString(R.string.vce_alert_saved_message),
+                                ) {
+                                    viewModel.consumeGallerySaveOutcome()
+                                    finishWithExportedFile(outcome.file)
+                                }
+                            }
+                            is VideoCutEditorViewModel.GallerySaveOutcome.Failed -> {
+                                viewModel.consumeGallerySaveOutcome()
+                                presentAlert(
+                                    title = getString(R.string.vce_alert_save_error_title),
+                                    message = outcome.error.localizedDescription(),
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -815,6 +837,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
                     val activePlayer = player
                     if (activePlayer != null &&
                         previewRequestId == null &&
+                        !viewModel.uiState.value.isExporting &&
                         interactionMode != InteractionMode.USER_SCRUBBING &&
                         interactionMode != InteractionMode.EXPORTING
                     ) {
@@ -930,7 +953,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
             ) != PackageManager.PERMISSION_GRANTED
 
         if (needsLegacyPermission) {
-            pendingGallerySaveFile = exportedFile
+            viewModel.pendingGallerySaveFile = exportedFile
             legacyStoragePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         } else {
             saveFileAndComplete(exportedFile)
@@ -938,25 +961,7 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
     }
 
     private fun saveFileAndComplete(exportedFile: File) {
-        lifecycleScope.launch {
-            val saveResult = gallerySaver.saveToGallery(exportedFile)
-            saveResult.fold(
-                onSuccess = {
-                    presentAlert(
-                        title = getString(R.string.vce_alert_saved_title),
-                        message = getString(R.string.vce_alert_saved_message),
-                    ) {
-                        finishWithExportedFile(exportedFile)
-                    }
-                },
-                onFailure = { error ->
-                    presentAlert(
-                        title = getString(R.string.vce_alert_save_error_title),
-                        message = error.localizedDescription(),
-                    )
-                },
-            )
-        }
+        viewModel.saveExportedFileToGallery(applicationContext, exportedFile)
     }
 
     private fun finishWithExportedFile(exportedFile: File) {
@@ -979,11 +984,15 @@ class VideoCutEditorActivity : AppCompatActivity(), VideoCutEditorHandlers {
         onDismissed: (() -> Unit)? = null,
     ) {
         if (isFinishing || isDestroyed) return
-        AlertDialog.Builder(this)
+        activeAlertDialog?.dismiss()
+        activeAlertDialog = AlertDialog.Builder(this)
             .setTitle(title)
             .setMessage(message)
             .setCancelable(false)
-            .setPositiveButton(R.string.vce_action_ok) { _, _ -> onDismissed?.invoke() }
+            .setPositiveButton(R.string.vce_action_ok) { _, _ ->
+                activeAlertDialog = null
+                onDismissed?.invoke()
+            }
             .show()
     }
 
